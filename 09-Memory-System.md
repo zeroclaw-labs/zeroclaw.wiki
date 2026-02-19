@@ -5,13 +5,13 @@
 
 The following files were used as context for generating this wiki page:
 
-- [Cargo.lock](Cargo.lock)
-- [Cargo.toml](Cargo.toml)
-- [README.md](README.md)
-- [src/memory/snapshot.rs](src/memory/snapshot.rs)
-- [src/security/pairing.rs](src/security/pairing.rs)
-- [src/security/secrets.rs](src/security/secrets.rs)
-- [src/tools/browser.rs](src/tools/browser.rs)
+- [Cargo.lock](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.lock)
+- [Cargo.toml](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml)
+- [README.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md)
+- [src/memory/snapshot.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/snapshot.rs)
+- [src/security/pairing.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/security/pairing.rs)
+- [src/security/secrets.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/security/secrets.rs)
+- [src/tools/browser.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/browser.rs)
 
 </details>
 
@@ -74,7 +74,7 @@ graph TB
 
 4. **Atomic Soul Export**: Core memories are continuously exported to `MEMORY_SNAPSHOT.md` so the agent's "soul" is always Git-visible and survives database loss.
 
-Sources: [README.md:330-343](), [src/memory/snapshot.rs:1-8]()
+Sources: [README.md:330-343](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L330-L343), [src/memory/snapshot.rs:1-8](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/snapshot.rs#L1-L8)
 
 ## The Memory Trait Interface
 
@@ -166,7 +166,7 @@ table = "memories"
 connect_timeout_secs = 15
 ```
 
-Sources: [README.md:346-376]()
+Sources: [README.md:346-376](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L346-L376)
 
 ## SQLite Hybrid Search Architecture
 
@@ -221,7 +221,7 @@ graph TB
 
 The embedding cache prevents redundant API calls for repeated queries — cached embeddings are stored as `(content_hash, embedding, created_at)` with LRU eviction.
 
-Sources: [README.md:330-343](), [src/memory/snapshot.rs:117-140]()
+Sources: [README.md:330-343](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L330-L343), [src/memory/snapshot.rs:117-140](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/snapshot.rs#L117-L140)
 
 ## Memory Categories
 
@@ -254,7 +254,7 @@ graph LR
     Agent --> Other
 ```
 
-Sources: [src/memory/snapshot.rs:37-56]()
+Sources: [src/memory/snapshot.rs:37-56](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/snapshot.rs#L37-L56)
 
 ## Auto-Save and Recall Workflow
 
@@ -356,7 +356,7 @@ The user prefers Rust for systems programming.
 
 See [Memory Snapshot](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.3-Memory-Snapshot) for implementation details.
 
-Sources: [src/memory/snapshot.rs:1-90](), [src/memory/snapshot.rs:180-199]()
+Sources: [src/memory/snapshot.rs:1-90](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/snapshot.rs#L1-L90), [src/memory/snapshot.rs:180-199](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/snapshot.rs#L180-L199)
 
 ## Embedding Providers
 
@@ -382,7 +382,7 @@ CREATE TABLE IF NOT EXISTS embedding_cache (
 
 When the same query is recalled multiple times, the embedding is fetched from the cache rather than calling the API again. This dramatically reduces latency and API costs for repeated searches.
 
-Sources: [README.md:346-376](), [src/memory/snapshot.rs:136-139]()
+Sources: [README.md:346-376](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L346-L376), [src/memory/snapshot.rs:136-139](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/snapshot.rs#L136-L139)
 
 ## Backend Comparison Summary
 
@@ -398,7 +398,7 @@ Sources: [README.md:346-376](), [src/memory/snapshot.rs:136-139]()
 
 For detailed analysis and usage guidelines for each backend, see [Memory Backends](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.1-Memory-Backends).
 
-Sources: [README.md:330-376]()
+Sources: [README.md:330-376](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L330-L376)
 
 ## Configuration Examples
 
@@ -463,7 +463,7 @@ auto_save = false
 # All store() calls are no-ops
 ```
 
-Sources: [README.md:346-376]()
+Sources: [README.md:346-376](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L346-L376)
 
 ---
 

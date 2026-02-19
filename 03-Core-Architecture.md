@@ -5,15 +5,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [Cargo.lock](Cargo.lock)
-- [Cargo.toml](Cargo.toml)
-- [README.md](README.md)
-- [src/agent/loop_.rs](src/agent/loop_.rs)
-- [src/channels/mod.rs](src/channels/mod.rs)
-- [src/config/schema.rs](src/config/schema.rs)
-- [src/gateway/mod.rs](src/gateway/mod.rs)
-- [src/main.rs](src/main.rs)
-- [src/onboard/wizard.rs](src/onboard/wizard.rs)
+- [Cargo.lock](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.lock)
+- [Cargo.toml](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml)
+- [README.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md)
+- [src/agent/loop_.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs)
+- [src/channels/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs)
+- [src/config/schema.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs)
+- [src/gateway/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs)
+- [src/main.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/main.rs)
+- [src/onboard/wizard.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs)
 
 </details>
 
@@ -45,7 +45,7 @@ ZeroClaw is built around five core components that communicate through well-defi
 | **Security** | `SecurityPolicy` | Enforce autonomy levels and path restrictions | `SecurityPolicy::from_config` |
 | **Runtime** | `RuntimeAdapter` | Isolate tool execution | `NativeRuntime`, `DockerRuntime` |
 
-**Sources:** [src/channels/mod.rs:30-31](), [src/agent/loop_.rs:1-17](), [src/config/schema.rs:48-144](), [README.md:308-322]()
+**Sources:** [src/channels/mod.rs:30-31](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L30-L31), [src/agent/loop_.rs:1-17](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L1-L17), [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [README.md:308-322](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L308-L322)
 
 ---
 
@@ -106,7 +106,7 @@ graph TB
     Tool --> Runtime
 ```
 
-**Sources:** [src/channels/mod.rs:33-51](), [src/agent/loop_.rs:1-16](), [src/config/schema.rs:48-144](), [src/main.rs:79-245]()
+**Sources:** [src/channels/mod.rs:33-51](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L33-L51), [src/agent/loop_.rs:1-16](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L1-L16), [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [src/main.rs:79-245](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/main.rs#L79-L245)
 
 ---
 
@@ -132,7 +132,7 @@ graph LR
     end
 ```
 
-**Sources:** [src/channels/mod.rs:101-123]()
+**Sources:** [src/channels/mod.rs:101-123](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L101-L123)
 
 ### Message Dispatch Flow
 
@@ -161,7 +161,7 @@ sequenceDiagram
     WK->>SEM: drop permit
 ```
 
-**Sources:** [src/channels/mod.rs:816-844](), [src/channels/mod.rs:556-814](), [src/channels/mod.rs:146-184]()
+**Sources:** [src/channels/mod.rs:816-844](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L816-L844), [src/channels/mod.rs:556-814](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L556-L814), [src/channels/mod.rs:146-184](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L146-L184)
 
 ---
 
@@ -200,7 +200,7 @@ flowchart TD
     SAVE_MEMORY --> RETURN([Return final response])
 ```
 
-**Sources:** [src/agent/loop_.rs:688-933](), [src/agent/loop_.rs:158-205](), [src/agent/loop_.rs:207-233]()
+**Sources:** [src/agent/loop_.rs:688-933](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L688-L933), [src/agent/loop_.rs:158-205](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L158-L205), [src/agent/loop_.rs:207-233](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L207-L233)
 
 ### Tool Execution Pipeline
 
@@ -231,7 +231,7 @@ sequenceDiagram
     end
 ```
 
-**Sources:** [src/agent/loop_.rs:935-1089](), [src/agent/loop_.rs:42-77](), [src/security/mod.rs]() (referenced)
+**Sources:** [src/agent/loop_.rs:935-1089](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L935-L1089), [src/agent/loop_.rs:42-77](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L42-L77), [src/security/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/security/mod.rs) (referenced)
 
 ---
 
@@ -269,7 +269,7 @@ graph TB
     RELIABLE --> COMPATIBLE
 ```
 
-**Sources:** [src/providers/mod.rs]() (referenced), [src/channels/mod.rs:290-308](), [src/gateway/mod.rs:300-310]()
+**Sources:** [src/providers/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs) (referenced), [src/channels/mod.rs:290-308](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L290-L308), [src/gateway/mod.rs:300-310](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L300-L310)
 
 ### Runtime Provider Switching
 
@@ -282,7 +282,7 @@ Channels support per-sender provider/model switching via runtime commands:
 | `/model` | Show current model | — |
 | `/model <model-id>` | Switch model | `RouteSelectionMap` + clear history |
 
-**Sources:** [src/channels/mod.rs:142-144](), [src/channels/mod.rs:146-184](), [src/channels/mod.rs:365-441]()
+**Sources:** [src/channels/mod.rs:142-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L142-L144), [src/channels/mod.rs:146-184](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L146-L184), [src/channels/mod.rs:365-441](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L365-L441)
 
 ---
 
@@ -330,7 +330,7 @@ flowchart TD
     INIT_PROVIDER --> DAEMON_MODE
 ```
 
-**Sources:** [src/main.rs:476-609](), [src/config/mod.rs]() (referenced), [src/config/schema.rs:48-144]()
+**Sources:** [src/main.rs:476-609](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/main.rs#L476-L609), [src/config/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/mod.rs) (referenced), [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144)
 
 ### Config Structure
 
@@ -361,7 +361,7 @@ pub struct Config {
 }
 ```
 
-**Sources:** [src/config/schema.rs:48-144]()
+**Sources:** [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144)
 
 ---
 
@@ -402,7 +402,7 @@ graph TB
     STATE --> WHATSAPP_MSG
 ```
 
-**Sources:** [src/gateway/mod.rs:260-279](), [src/gateway/mod.rs:482-496](), [src/gateway/mod.rs:512-605]()
+**Sources:** [src/gateway/mod.rs:260-279](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L260-L279), [src/gateway/mod.rs:482-496](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L482-L496), [src/gateway/mod.rs:512-605](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L512-L605)
 
 ### Gateway Security Layers
 
@@ -416,7 +416,7 @@ graph TB
 | **Body Size Limit** | 64KB max request body | `MAX_BODY_SIZE` (tower middleware) |
 | **Request Timeout** | 30s timeout on all requests | `REQUEST_TIMEOUT_SECS` (tower middleware) |
 
-**Sources:** [src/gateway/mod.rs:37-45](), [src/gateway/mod.rs:66-158](), [src/gateway/mod.rs:283-293](), [src/security/pairing.rs]() (referenced)
+**Sources:** [src/gateway/mod.rs:37-45](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L37-L45), [src/gateway/mod.rs:66-158](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L66-L158), [src/gateway/mod.rs:283-293](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L283-L293), [src/security/pairing.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/security/pairing.rs) (referenced)
 
 ---
 
@@ -445,7 +445,7 @@ graph LR
     FACTORY -->|backend = none| NONE
 ```
 
-**Sources:** [src/memory/mod.rs]() (referenced), [src/channels/mod.rs:443-469](), [src/agent/loop_.rs:207-233]()
+**Sources:** [src/memory/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/mod.rs) (referenced), [src/channels/mod.rs:443-469](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L443-L469), [src/agent/loop_.rs:207-233](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L207-L233)
 
 ### Memory Operations in Agent Loop
 
@@ -455,7 +455,7 @@ The agent loop interacts with memory at three key points:
 2. **Auto-Save**: Stores user messages when `memory.auto_save = true`
 3. **History Compaction**: Triggers summarization when history exceeds `agent.max_history_messages`
 
-**Sources:** [src/agent/loop_.rs:207-233](), [src/channels/mod.rs:588-608](), [src/agent/loop_.rs:158-205]()
+**Sources:** [src/agent/loop_.rs:207-233](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L207-L233), [src/channels/mod.rs:588-608](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L588-L608), [src/agent/loop_.rs:158-205](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L158-L205)
 
 ---
 
@@ -485,7 +485,7 @@ stateDiagram-v2
     end note
 ```
 
-**Sources:** [src/channels/mod.rs:471-509](), [src/health/mod.rs]() (referenced)
+**Sources:** [src/channels/mod.rs:471-509](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L471-L509), [src/health/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/health/mod.rs) (referenced)
 
 ### Concurrency Control
 
@@ -496,7 +496,7 @@ stateDiagram-v2
 | **Typing Indicator** | Token-based task cancellation | `CHANNEL_TYPING_REFRESH_INTERVAL_SECS = 4` |
 | **Message Timeout** | Per-message timeout for LLM + tools | `CHANNEL_MESSAGE_TIMEOUT_SECS = 300` |
 
-**Sources:** [src/channels/mod.rs:61-69](), [src/channels/mod.rs:511-518](), [src/channels/mod.rs:526-554](), [src/channels/mod.rs:698-716]()
+**Sources:** [src/channels/mod.rs:61-69](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L61-L69), [src/channels/mod.rs:511-518](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L511-L518), [src/channels/mod.rs:526-554](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L526-L554), [src/channels/mod.rs:698-716](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L698-L716)
 
 ---
 
@@ -512,6 +512,6 @@ ZeroClaw's architecture is defined by:
 
 The result is a system where every component can be swapped via configuration changes without code modifications, while maintaining defense-in-depth security and operational resilience.
 
-**Sources:** [src/channels/mod.rs](), [src/agent/loop_.rs](), [src/config/schema.rs](), [src/gateway/mod.rs](), [src/main.rs](), [README.md]()
+**Sources:** [src/channels/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs), [src/agent/loop_.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs), [src/config/schema.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs), [src/gateway/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs), [src/main.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/main.rs), [README.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md)
 
 ---

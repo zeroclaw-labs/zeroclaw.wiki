@@ -5,12 +5,12 @@
 
 The following files were used as context for generating this wiki page:
 
-- [Cargo.lock](Cargo.lock)
-- [Cargo.toml](Cargo.toml)
-- [README.md](README.md)
-- [src/channels/mod.rs](src/channels/mod.rs)
-- [src/config/schema.rs](src/config/schema.rs)
-- [src/onboard/wizard.rs](src/onboard/wizard.rs)
+- [Cargo.lock](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.lock)
+- [Cargo.toml](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml)
+- [README.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md)
+- [src/channels/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs)
+- [src/config/schema.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs)
+- [src/onboard/wizard.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs)
 
 </details>
 
@@ -45,7 +45,7 @@ The runtime is designed for **zero lock-in**: every major subsystem is a trait, 
 | **Hardware Support** | ARM, x86, RISC-V; runs on $10 SBCs |
 | **Deployment** | Single binary or Docker container |
 
-Sources: [README.md:1-98](), [Cargo.toml:1-189]()
+Sources: [README.md:1-98](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L1-L98), [Cargo.toml:1-189](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L1-L189)
 
 ---
 
@@ -72,7 +72,7 @@ This allows swapping between:
 - **Memory**: SQLite ↔ PostgreSQL ↔ Markdown (5+ options)
 - **Runtime**: Native ↔ Docker sandboxed execution
 
-Sources: [README.md:301-321](), [src/channels/mod.rs:38-41]()
+Sources: [README.md:301-321](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L301-L321), [src/channels/mod.rs:38-41](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L38-L41)
 
 ### 2. Security by Default
 
@@ -92,7 +92,7 @@ ZeroClaw enforces security at five layers:
 - Filesystem: workspace-scoped, system directories blocked
 - Channels: empty allowlist = deny all
 
-Sources: [README.md:380-403](), [src/config/schema.rs:502-597]()
+Sources: [README.md:380-403](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L380-L403), [src/config/schema.rs:502-597](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L502-L597)
 
 ### 3. Lightweight Runtime
 
@@ -114,7 +114,7 @@ strip = true             # Remove debug symbols
 panic = "abort"          # Reduce binary size
 ```
 
-Sources: [Cargo.toml:161-181](), [README.md:63-98]()
+Sources: [Cargo.toml:161-181](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L161-L181), [README.md:63-98](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L63-L98)
 
 ---
 
@@ -171,14 +171,14 @@ graph TB
 
 | Component | Primary Location | Key Type/Function |
 |-----------|------------------|-------------------|
-| CLI Entry | [src/main.rs]() | `main()`, `Commands` enum |
-| Config Loading | [src/config/schema.rs:48-144]() | `Config` struct, `load_or_init()` |
-| Agent Loop | [src/agent/loop_.rs]() | `run_tool_call_loop()` |
-| Provider Factory | [src/providers/mod.rs]() | `create_resilient_provider()` |
-| Channel Dispatcher | [src/channels/mod.rs:816-844]() | `run_message_dispatch_loop()` |
-| Gateway Server | [src/gateway/mod.rs]() | `axum::Router`, `/pair`, `/webhook` |
+| CLI Entry | [src/main.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/main.rs) | `main()`, `Commands` enum |
+| Config Loading | [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144) | `Config` struct, `load_or_init()` |
+| Agent Loop | [src/agent/loop_.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs) | `run_tool_call_loop()` |
+| Provider Factory | [src/providers/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs) | `create_resilient_provider()` |
+| Channel Dispatcher | [src/channels/mod.rs:816-844](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L816-L844) | `run_message_dispatch_loop()` |
+| Gateway Server | [src/gateway/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs) | `axum::Router`, `/pair`, `/webhook` |
 
-Sources: [src/channels/mod.rs:33-51](), [src/config/schema.rs:48-144](), [README.md:301-321]()
+Sources: [src/channels/mod.rs:33-51](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L33-L51), [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [README.md:301-321](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L301-L321)
 
 ### Core Configuration Structure
 
@@ -250,7 +250,7 @@ classDiagram
 
 **Priority Order:** Environment variables > `config.toml` > Built-in defaults
 
-Sources: [src/config/schema.rs:48-144](), [README.md:492-599]()
+Sources: [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [README.md:492-599](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L492-L599)
 
 ### Message Processing Flow
 
@@ -295,12 +295,12 @@ sequenceDiagram
 
 **Key Functions:**
 
-- `process_channel_message()` [src/channels/mod.rs:556-814]()
-- `run_tool_call_loop()` [src/agent/loop_.rs]()
-- `build_memory_context()` [src/channels/mod.rs:443-469]()
-- Tool execution with security checks [src/channels/mod.rs:33-51]()
+- `process_channel_message()` [src/channels/mod.rs:556-814](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L556-L814)
+- `run_tool_call_loop()` [src/agent/loop_.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs)
+- `build_memory_context()` [src/channels/mod.rs:443-469](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L443-L469)
+- Tool execution with security checks [src/channels/mod.rs:33-51](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L33-L51)
 
-Sources: [src/channels/mod.rs:556-814](), [README.md:301-321]()
+Sources: [src/channels/mod.rs:556-814](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L556-L814), [README.md:301-321](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L301-L321)
 
 ### Provider Resilience Architecture
 
@@ -347,7 +347,7 @@ graph TB
 - China providers: `moonshot`, `glm`, `zai`, `qwen`, `minimax`
 - Custom: `custom:https://your-api.com`, `anthropic-custom:https://your-api.com`
 
-Sources: [src/providers/mod.rs](), [src/providers/reliable.rs](), [README.md:308-310]()
+Sources: [src/providers/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs), [src/providers/reliable.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/reliable.rs), [README.md:308-310](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L308-L310)
 
 ---
 
@@ -359,21 +359,21 @@ Tools are discovered at runtime and passed to the agent loop:
 
 | Category | Examples | Tool Trait Implementation |
 |----------|----------|---------------------------|
-| **Core** | `shell`, `file_read`, `file_write`, `memory_store`, `memory_recall` | [src/tools/shell.rs](), [src/tools/file.rs](), [src/tools/memory.rs]() |
-| **Scheduling** | `cron_add`, `cron_list`, `cron_remove` | [src/tools/cron.rs]() |
-| **Version Control** | `git_status`, `git_commit`, `git_push` | [src/tools/git.rs]() |
-| **Browser** | `browser_open`, `browser_click`, `browser_screenshot` | [src/tools/browser.rs]() |
-| **HTTP** | `http_request`, `web_search` | [src/tools/http_request.rs](), [src/tools/web_search.rs]() |
-| **Integration** | `composio_execute` (200+ apps), `delegate` (sub-agents) | [src/tools/composio.rs](), [src/tools/delegate.rs]() |
-| **Hardware** | `gpio_read`, `gpio_write`, `arduino_upload`, `hardware_memory_read` | [src/tools/gpio.rs](), [src/tools/arduino.rs]() |
+| **Core** | `shell`, `file_read`, `file_write`, `memory_store`, `memory_recall` | [src/tools/shell.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/shell.rs), [src/tools/file.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/file.rs), [src/tools/memory.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/memory.rs) |
+| **Scheduling** | `cron_add`, `cron_list`, `cron_remove` | [src/tools/cron.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/cron.rs) |
+| **Version Control** | `git_status`, `git_commit`, `git_push` | [src/tools/git.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/git.rs) |
+| **Browser** | `browser_open`, `browser_click`, `browser_screenshot` | [src/tools/browser.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/browser.rs) |
+| **HTTP** | `http_request`, `web_search` | [src/tools/http_request.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/http_request.rs), [src/tools/web_search.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/web_search.rs) |
+| **Integration** | `composio_execute` (200+ apps), `delegate` (sub-agents) | [src/tools/composio.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs), [src/tools/delegate.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs) |
+| **Hardware** | `gpio_read`, `gpio_write`, `arduino_upload`, `hardware_memory_read` | [src/tools/gpio.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/gpio.rs), [src/tools/arduino.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/arduino.rs) |
 
 **Tool Execution Flow:**
-1. Agent calls `Tool::execute(name, args)` [src/tools/mod.rs]()
-2. Security policy checks `can_act()` [src/security/mod.rs]()
-3. RuntimeAdapter executes (native subprocess or Docker container) [src/runtime/mod.rs]()
+1. Agent calls `Tool::execute(name, args)` [src/tools/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs)
+2. Security policy checks `can_act()` [src/security/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/security/mod.rs)
+3. RuntimeAdapter executes (native subprocess or Docker container) [src/runtime/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/runtime/mod.rs)
 4. Result formatted and appended to conversation history
 
-Sources: [src/tools/mod.rs](), [README.md:308-321]()
+Sources: [src/tools/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs), [README.md:308-321](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L308-L321)
 
 ### Channel Implementations
 
@@ -403,11 +403,11 @@ pub trait Channel: Send + Sync {
 | Lark/Feishu | `[channels_config.lark]` | `allowed_users` | WebSocket + ProtoBuf |
 
 **Channel Supervision:**
-- Each channel runs in a separate task via `spawn_supervised_listener()` [src/channels/mod.rs:471-509]()
+- Each channel runs in a separate task via `spawn_supervised_listener()` [src/channels/mod.rs:471-509](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L471-L509)
 - Automatic restart with exponential backoff on failure
 - Health status tracked in `crate::health` module
 
-Sources: [src/channels/mod.rs:1-31](), [src/channels/traits.rs](), [README.md:311]()
+Sources: [src/channels/mod.rs:1-31](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L1-L31), [src/channels/traits.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/traits.rs), [README.md:311](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L311)
 
 ### Memory Backends
 
@@ -437,7 +437,7 @@ vector_weight = 0.7
 keyword_weight = 0.3
 ```
 
-Sources: [src/memory/mod.rs](), [src/memory/sqlite.rs](), [README.md:330-377]()
+Sources: [src/memory/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/mod.rs), [src/memory/sqlite.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/sqlite.rs), [README.md:330-377](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L330-L377)
 
 ---
 
@@ -456,12 +456,12 @@ Sources: [src/memory/mod.rs](), [src/memory/sqlite.rs](), [README.md:330-377]()
 | **Observability** | `tracing` + `prometheus` | Structured logging, metrics export |
 
 **Key Dependencies:**
-- `clap` for CLI argument parsing [Cargo.toml:19]()
-- `dialoguer` for interactive prompts [Cargo.toml:94]()
-- `matrix-sdk` for Matrix E2EE support [Cargo.toml:29]()
-- `fantoccini` (optional) for Rust-native browser automation [Cargo.toml:54]()
+- `clap` for CLI argument parsing [Cargo.toml:19](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L19)
+- `dialoguer` for interactive prompts [Cargo.toml:94](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L94)
+- `matrix-sdk` for Matrix E2EE support [Cargo.toml:29](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L29)
+- `fantoccini` (optional) for Rust-native browser automation [Cargo.toml:54](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L54)
 
-Sources: [Cargo.toml:1-189](), [README.md:161-165]()
+Sources: [Cargo.toml:1-189](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L1-L189), [README.md:161-165](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L161-L165)
 
 ---
 
@@ -513,7 +513,7 @@ flowchart TD
 - Override: `ZEROCLAW_WORKSPACE=/path/to/workspace`
 - Active marker: `~/.zeroclaw/active_workspace.toml` (multi-profile support)
 
-Sources: [src/config/schema.rs:48-144](), [src/onboard/wizard.rs:61-196](), [src/security/secret_store.rs]()
+Sources: [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [src/onboard/wizard.rs:61-196](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L61-L196), [src/security/secret_store.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/security/secret_store.rs)
 
 ---
 
@@ -539,6 +539,6 @@ zeroclaw onboard --interactive
 zeroclaw agent -m "Hello, ZeroClaw!"
 ```
 
-Sources: [README.md:169-252](), [src/onboard/wizard.rs:61-196]()
+Sources: [README.md:169-252](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L169-L252), [src/onboard/wizard.rs:61-196](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L61-L196)
 
 ---

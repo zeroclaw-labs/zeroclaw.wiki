@@ -18,7 +18,7 @@ The following files were used as context for generating this wiki page:
 
 This document provides an overview of the development workflow, CI/CD infrastructure, testing strategy, and code ownership model for contributors and maintainers working on ZeroClaw. It covers the practical mechanics of submitting changes, understanding automated checks, and navigating the review process.
 
-For detailed PR submission requirements and review contracts, see [Contributing](#12.1). For comprehensive CI/CD workflow documentation, see [CI/CD Workflows](#12.2). For testing patterns and test execution, see [Testing](#12.3). For ownership structure and review routing, see [Code Ownership](#12.4).
+For detailed PR submission requirements and review contracts, see [Contributing](https://github.com/zeroclaw-labs/zeroclaw/wiki/12.1-Contributing). For comprehensive CI/CD workflow documentation, see [CI/CD Workflows](https://github.com/zeroclaw-labs/zeroclaw/wiki/12.2-CI-CD-Workflows). For testing patterns and test execution, see [Testing](https://github.com/zeroclaw-labs/zeroclaw/wiki/12.3-Testing). For ownership structure and review routing, see [Code Ownership](https://github.com/zeroclaw-labs/zeroclaw/wiki/12.4-Code-Ownership).
 
 ---
 
@@ -471,16 +471,16 @@ Reviewers focus on:
 
 For detailed information on specific development topics:
 
-- **PR Submission:** [Contributing](#12.1) for Definition of Ready, Definition of Done, and PR template requirements
-- **CI Details:** [CI/CD Workflows](#12.2) for comprehensive workflow documentation and troubleshooting
-- **Testing Patterns:** [Testing](#12.3) for unit/integration/E2E test strategies and fixture usage
-- **Ownership Routing:** [Code Ownership](#12.4) for CODEOWNERS structure and review requirements
+- **PR Submission:** [Contributing](https://github.com/zeroclaw-labs/zeroclaw/wiki/12.1-Contributing) for Definition of Ready, Definition of Done, and PR template requirements
+- **CI Details:** [CI/CD Workflows](https://github.com/zeroclaw-labs/zeroclaw/wiki/12.2-CI-CD-Workflows) for comprehensive workflow documentation and troubleshooting
+- **Testing Patterns:** [Testing](https://github.com/zeroclaw-labs/zeroclaw/wiki/12.3-Testing) for unit/integration/E2E test strategies and fixture usage
+- **Ownership Routing:** [Code Ownership](https://github.com/zeroclaw-labs/zeroclaw/wiki/12.4-Code-Ownership) for CODEOWNERS structure and review requirements
 
 For system architecture and design patterns:
 
-- **Architecture:** [Core Architecture](#3) for trait-driven design and component interaction
-- **Security Model:** [Security Model](#3.2) for five-layer security architecture
-- **Configuration:** [Configuration](#4) for config.toml structure and workspace management
+- **Architecture:** [Core Architecture](https://github.com/zeroclaw-labs/zeroclaw/wiki/03-Core-Architecture) for trait-driven design and component interaction
+- **Security Model:** [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model) for five-layer security architecture
+- **Configuration:** [Configuration](https://github.com/zeroclaw-labs/zeroclaw/wiki/04-Configuration) for config.toml structure and workspace management
 
 **Sources:** [docs/pr-workflow.md:350-356]()
 

@@ -16,7 +16,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-The Scheduler is ZeroClaw's cron job execution engine that runs both shell commands and agent prompts on configurable schedules. It enforces security policies, handles retries with exponential backoff, and can deliver results to configured channels. For information about creating and managing cron jobs via tools, see [Core Tools](#8.1). For cron job configuration syntax, see [Cron Job Configuration](#11.1).
+The Scheduler is ZeroClaw's cron job execution engine that runs both shell commands and agent prompts on configurable schedules. It enforces security policies, handles retries with exponential backoff, and can deliver results to configured channels. For information about creating and managing cron jobs via tools, see [Core Tools](https://github.com/zeroclaw-labs/zeroclaw/wiki/08.1-Core-Tools). For cron job configuration syntax, see [Cron Job Configuration](https://github.com/zeroclaw-labs/zeroclaw/wiki/11.1-Cron-Job-Configuration).
 
 **Sources:** [src/cron/scheduler.rs:1-748]()
 

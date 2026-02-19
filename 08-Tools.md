@@ -5,14 +5,14 @@
 
 The following files were used as context for generating this wiki page:
 
-- [Cargo.lock](Cargo.lock)
-- [Cargo.toml](Cargo.toml)
-- [README.md](README.md)
-- [src/config/mod.rs](src/config/mod.rs)
-- [src/tools/composio.rs](src/tools/composio.rs)
-- [src/tools/delegate.rs](src/tools/delegate.rs)
-- [src/tools/mod.rs](src/tools/mod.rs)
-- [src/tools/pushover.rs](src/tools/pushover.rs)
+- [Cargo.lock](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.lock)
+- [Cargo.toml](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml)
+- [README.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md)
+- [src/config/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/mod.rs)
+- [src/tools/composio.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs)
+- [src/tools/delegate.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs)
+- [src/tools/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs)
+- [src/tools/pushover.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/pushover.rs)
 
 </details>
 
@@ -60,7 +60,7 @@ classDiagram
     Tool ..> ToolSpec : generates
 ```
 
-**Sources:** [src/tools/traits.rs](), [src/tools/mod.rs:1-62]()
+**Sources:** [src/tools/traits.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/traits.rs), [src/tools/mod.rs:1-62](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L1-L62)
 
 ### Tool Registry Factory
 
@@ -121,7 +121,7 @@ flowchart TB
     Skip5 --> Output
 ```
 
-**Sources:** [src/tools/mod.rs:72-238]()
+**Sources:** [src/tools/mod.rs:72-238](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L72-L238)
 
 | Factory Function | Purpose | Tool Count |
 |-----------------|---------|------------|
@@ -130,7 +130,7 @@ flowchart TB
 | `all_tools()` | Full registry based on configuration | 15-25+ |
 | `all_tools_with_runtime()` | Full registry with custom runtime adapter | 15-25+ |
 
-**Sources:** [src/tools/mod.rs:72-117]()
+**Sources:** [src/tools/mod.rs:72-117](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L72-L117)
 
 ## Core Tool Categories
 
@@ -152,7 +152,7 @@ graph LR
 - **FileReadTool** (`file_read`): Read file contents with path security validation
 - **FileWriteTool** (`file_write`): Write file contents with path security validation
 
-**Sources:** [src/tools/mod.rs:82-84](), [src/tools/mod.rs:136-138]()
+**Sources:** [src/tools/mod.rs:82-84](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L82-L84), [src/tools/mod.rs:136-138](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L136-L138)
 
 ### Memory Management Tools
 
@@ -173,7 +173,7 @@ graph TB
 - **MemoryRecallTool** (`memory_recall`): Query memory using hybrid vector + keyword search
 - **MemoryForgetTool** (`memory_forget`): Delete specific memory entries
 
-**Sources:** [src/tools/mod.rs:145-147]()
+**Sources:** [src/tools/mod.rs:145-147](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L145-L147)
 
 ### Cron and Scheduling Tools
 
@@ -207,13 +207,13 @@ graph TB
 - **CronRunsTool** (`cron_runs`): List execution history for a job
 - **ScheduleTool** (`schedule`): High-level scheduling interface
 
-**Sources:** [src/tools/mod.rs:139-144](), [src/tools/mod.rs:148]()
+**Sources:** [src/tools/mod.rs:139-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L139-L144), [src/tools/mod.rs:148](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L148)
 
 ### Git Operations
 
 **GitOperationsTool** (`git_operations`): Execute git commands within workspace with security scoping.
 
-**Sources:** [src/tools/mod.rs:150-153]()
+**Sources:** [src/tools/mod.rs:150-153](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L150-L153)
 
 ## Browser and HTTP Tools
 
@@ -270,7 +270,7 @@ POST {browser.computer_use.endpoint}
 }
 ```
 
-**Sources:** [src/tools/mod.rs:160-185](), [src/config/mod.rs:11](), [README.md:562-588]()
+**Sources:** [src/tools/mod.rs:160-185](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L160-L185), [src/config/mod.rs:11](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/mod.rs#L11), [README.md:562-588](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L562-L588)
 
 ### HTTP Request Tool
 
@@ -283,7 +283,7 @@ POST {browser.computer_use.endpoint}
 - `body`: Optional request body
 - `follow_redirects`: Boolean flag
 
-**Sources:** [src/tools/mod.rs:187-194]()
+**Sources:** [src/tools/mod.rs:187-194](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L187-L194)
 
 ### Web Search Tool
 
@@ -299,7 +299,7 @@ max_results = 10
 timeout_secs = 15
 ```
 
-**Sources:** [src/tools/mod.rs:196-204](), [README.md:196-204]()
+**Sources:** [src/tools/mod.rs:196-204](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L196-L204), [README.md:196-204](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L196-L204)
 
 ## Integration Tools
 
@@ -344,7 +344,7 @@ sequenceDiagram
 - v3: `https://backend.composio.dev/api/v3/tools`
 - v2: `https://backend.composio.dev/api/v2/actions` (fallback)
 
-**Sources:** [src/tools/composio.rs:19-20](), [src/tools/composio.rs:49-138](), [src/tools/composio.rs:385-584](), [src/tools/mod.rs:210-218]()
+**Sources:** [src/tools/composio.rs:19-20](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs#L19-L20), [src/tools/composio.rs:49-138](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs#L49-L138), [src/tools/composio.rs:385-584](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs#L385-L584), [src/tools/mod.rs:210-218](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L210-L218)
 
 ### Delegation Tool (Sub-Agent Orchestration)
 
@@ -395,7 +395,7 @@ max_depth = 2
 
 **Timeout:** Sub-agent calls timeout after 120 seconds to prevent indefinite blocking.
 
-**Sources:** [src/tools/delegate.rs:19-58](), [src/tools/delegate.rs:60-266](), [src/tools/mod.rs:220-235]()
+**Sources:** [src/tools/delegate.rs:19-58](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs#L19-L58), [src/tools/delegate.rs:60-266](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs#L60-L266), [src/tools/mod.rs:220-235](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L220-L235)
 
 ### Notification Tool
 
@@ -413,13 +413,13 @@ PUSHOVER_USER_KEY=your_user_key
 - `priority`: -2 (silent), -1 (low), 0 (normal), 1 (high), 2 (emergency)
 - `sound`: Optional sound override
 
-**Sources:** [src/tools/pushover.rs:11-215](), [src/tools/mod.rs:154-157]()
+**Sources:** [src/tools/pushover.rs:11-215](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/pushover.rs#L11-L215), [src/tools/mod.rs:154-157](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L154-L157)
 
 ### Proxy Configuration Tool
 
 **ProxyConfigTool** (`proxy_config`): Dynamically configure HTTP/SOCKS proxy settings at runtime.
 
-**Sources:** [src/tools/mod.rs:149]()
+**Sources:** [src/tools/mod.rs:149](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L149)
 
 ## Vision Tools
 
@@ -427,7 +427,7 @@ PUSHOVER_USER_KEY=your_user_key
 
 **ImageInfoTool** (`image_info`): Extract metadata and describe image contents.
 
-**Sources:** [src/tools/mod.rs:207-208]()
+**Sources:** [src/tools/mod.rs:207-208](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L207-L208)
 
 ## Tool Execution Flow
 
@@ -473,7 +473,7 @@ sequenceDiagram
     Tool-->>AgentCore: ToolResult(success, output, error)
 ```
 
-**Sources:** [src/tools/composio.rs:490-500](), [src/tools/delegate.rs:174-183](), [src/tools/pushover.rs:115-129]()
+**Sources:** [src/tools/composio.rs:490-500](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs#L490-L500), [src/tools/delegate.rs:174-183](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs#L174-L183), [src/tools/pushover.rs:115-129](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/pushover.rs#L115-L129)
 
 ## Tool Parameter Validation
 
@@ -513,7 +513,7 @@ graph LR
 }
 ```
 
-**Sources:** [src/tools/delegate.rs:72-102](), [src/tools/traits.rs]()
+**Sources:** [src/tools/delegate.rs:72-102](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs#L72-L102), [src/tools/traits.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/traits.rs)
 
 ## Tool Testing Strategy
 
@@ -521,14 +521,14 @@ Tools include comprehensive unit and integration tests:
 
 | Test Category | Purpose | Example |
 |--------------|---------|---------|
-| **Schema validation** | Verify parameters_schema() is well-formed | [src/tools/mod.rs:364-380]() |
-| **Security enforcement** | Confirm ReadOnly mode blocks actions | [src/tools/composio.rs:842-861]() |
-| **Rate limiting** | Verify max_actions_per_hour enforcement | [src/tools/delegate.rs:479-495]() |
-| **Parameter validation** | Reject missing/invalid parameters | [src/tools/delegate.rs:337-348]() |
-| **Depth limiting** | Prevent infinite delegation loops | [src/tools/delegate.rs:362-382]() |
-| **Credential handling** | Parse .env files securely | [src/tools/pushover.rs:274-293]() |
+| **Schema validation** | Verify parameters_schema() is well-formed | [src/tools/mod.rs:364-380](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L364-L380) |
+| **Security enforcement** | Confirm ReadOnly mode blocks actions | [src/tools/composio.rs:842-861](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs#L842-L861) |
+| **Rate limiting** | Verify max_actions_per_hour enforcement | [src/tools/delegate.rs:479-495](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs#L479-L495) |
+| **Parameter validation** | Reject missing/invalid parameters | [src/tools/delegate.rs:337-348](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs#L337-L348) |
+| **Depth limiting** | Prevent infinite delegation loops | [src/tools/delegate.rs:362-382](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs#L362-L382) |
+| **Credential handling** | Parse .env files securely | [src/tools/pushover.rs:274-293](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/pushover.rs#L274-L293) |
 
-**Sources:** [src/tools/mod.rs:240-510](), [src/tools/composio.rs:763-959](), [src/tools/delegate.rs:269-577](), [src/tools/pushover.rs:217-433]()
+**Sources:** [src/tools/mod.rs:240-510](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L240-L510), [src/tools/composio.rs:763-959](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs#L763-L959), [src/tools/delegate.rs:269-577](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs#L269-L577), [src/tools/pushover.rs:217-433](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/pushover.rs#L217-L433)
 
 ## Hardware Tools
 
@@ -543,7 +543,7 @@ Hardware tools are enabled with the `hardware` feature flag (default enabled):
 - `peripheral-rpi`: Raspberry Pi GPIO support via `rppal`
 - `probe`: STM32/Nucleo debug probe support via `probe-rs`
 
-**Sources:** [src/tools/mod.rs:14-16](), [Cargo.toml:145-158]()
+**Sources:** [src/tools/mod.rs:14-16](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L14-L16), [Cargo.toml:145-158](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L145-L158)
 
 ## Tool Implementation Checklist
 
@@ -558,6 +558,6 @@ When implementing a new tool:
 7. **Export from `mod.rs`** and add to appropriate factory function
 8. **Document in README** under Architecture table and Features section
 
-**Sources:** [src/tools/traits.rs](), [src/tools/mod.rs:1-62](), [src/tools/mod.rs:88-238]()
+**Sources:** [src/tools/traits.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/traits.rs), [src/tools/mod.rs:1-62](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L1-L62), [src/tools/mod.rs:88-238](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L88-L238)
 
 ---

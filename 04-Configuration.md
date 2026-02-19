@@ -5,14 +5,14 @@
 
 The following files were used as context for generating this wiki page:
 
-- [src/channels/mod.rs](src/channels/mod.rs)
-- [src/config/mod.rs](src/config/mod.rs)
-- [src/config/schema.rs](src/config/schema.rs)
-- [src/onboard/wizard.rs](src/onboard/wizard.rs)
-- [src/tools/composio.rs](src/tools/composio.rs)
-- [src/tools/delegate.rs](src/tools/delegate.rs)
-- [src/tools/mod.rs](src/tools/mod.rs)
-- [src/tools/pushover.rs](src/tools/pushover.rs)
+- [src/channels/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs)
+- [src/config/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/mod.rs)
+- [src/config/schema.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs)
+- [src/onboard/wizard.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs)
+- [src/tools/composio.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs)
+- [src/tools/delegate.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/delegate.rs)
+- [src/tools/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs)
+- [src/tools/pushover.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/pushover.rs)
 
 </details>
 
@@ -53,7 +53,7 @@ graph TD
     EnvVars -->|used when set| FinalConfig
 ```
 
-**Sources: [src/config/schema.rs:48-144](), [src/channels/mod.rs:34-35]()**
+**Sources: [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [src/channels/mod.rs:34-35](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L34-L35)**
 
 ### Priority Resolution Examples
 
@@ -65,7 +65,7 @@ graph TD
 
 The `Config::load_or_init()` method implements this priority cascade. See [Configuration Loading Process](#configuration-loading-process) below for details.
 
-**Sources: [src/config/schema.rs:1620-1750](), [src/onboard/wizard.rs:61-196]()**
+**Sources: [src/config/schema.rs:1620-1750](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L1620-L1750), [src/onboard/wizard.rs:61-196](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L61-L196)**
 
 ---
 
@@ -91,11 +91,11 @@ graph LR
     ConfigToml --> Secrets["[secrets]<br/>encrypt"]
 ```
 
-**Sources: [src/config/schema.rs:48-144]()**
+**Sources: [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144)**
 
 ### Config Struct Hierarchy
 
-The `Config` struct is defined in [src/config/schema.rs:48-144]() with the following major sections:
+The `Config` struct is defined in [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144) with the following major sections:
 
 ```rust
 pub struct Config {
@@ -125,9 +125,9 @@ pub struct Config {
 }
 ```
 
-Each section is a dedicated struct with its own defaults. For example, `MemoryConfig` ([src/config/schema.rs:2244-2329]()) contains settings for the memory backend, embedding models, vector search weights, and cache configuration.
+Each section is a dedicated struct with its own defaults. For example, `MemoryConfig` ([src/config/schema.rs:2244-2329](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L2244-L2329)) contains settings for the memory backend, embedding models, vector search weights, and cache configuration.
 
-**Sources: [src/config/schema.rs:48-144](), [src/config/schema.rs:2244-2329]()**
+**Sources: [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [src/config/schema.rs:2244-2329](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L2244-L2329)**
 
 ---
 
@@ -168,7 +168,7 @@ sequenceDiagram
     Main->>Subsystems: Initialize with Config
 ```
 
-**Sources: [src/config/schema.rs:1620-1750](), [src/channels/mod.rs:846-1027]()**
+**Sources: [src/config/schema.rs:1620-1750](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L1620-L1750), [src/channels/mod.rs:846-1027](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L846-L1027)**
 
 ### Initialization Sequence
 
@@ -196,7 +196,7 @@ The configuration loading sequence involves several steps:
    - Check required fields for enabled features
    - Validate proxy URLs, rate limits, etc.
 
-**Sources: [src/config/schema.rs:1620-1750](), [src/config/schema.rs:1938-2027]()**
+**Sources: [src/config/schema.rs:1620-1750](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L1620-L1750), [src/config/schema.rs:1938-2027](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L1938-L2027)**
 
 ---
 
@@ -231,7 +231,7 @@ The workspace directory serves multiple purposes:
 - **State storage**: Persistent databases for memory, cron jobs, health checks
 - **Tool scoping**: When `workspace_only = true`, file tools are restricted to workspace subtree
 
-**Sources: [src/channels/mod.rs:846-1027](), [src/onboard/wizard.rs:769-824]()**
+**Sources: [src/channels/mod.rs:846-1027](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L846-L1027), [src/onboard/wizard.rs:769-824](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L769-L824)**
 
 For multi-workspace setups and workspace switching, see [Workspace Management](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.4-Workspace-Management).
 
@@ -265,7 +265,7 @@ graph TD
     Gateway --> Agent
 ```
 
-**Sources: [src/channels/mod.rs:101-123](), [src/tools/mod.rs:89-238]()**
+**Sources: [src/channels/mod.rs:101-123](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L101-L123), [src/tools/mod.rs:89-238](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L89-L238)**
 
 ### Provider Configuration Example
 
@@ -288,7 +288,7 @@ let provider = providers::create_resilient_provider(
 )?;
 ```
 
-**Sources: [src/channels/mod.rs:266-308](), [src/config/schema.rs:2034-2093]()**
+**Sources: [src/channels/mod.rs:266-308](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L266-L308), [src/config/schema.rs:2034-2093](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L2034-L2093)**
 
 ### Channel Configuration Example
 
@@ -308,7 +308,7 @@ if let Some(telegram_cfg) = &config.channels_config.telegram {
 }
 ```
 
-**Sources: [src/config/schema.rs:2405-2462](), [src/channels/mod.rs:1047-1133]()**
+**Sources: [src/config/schema.rs:2405-2462](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L2405-L2462), [src/channels/mod.rs:1047-1133](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L1047-L1133)**
 
 ### Tool Configuration Example
 
@@ -336,7 +336,7 @@ if config.browser.enabled {
 }
 ```
 
-**Sources: [src/tools/mod.rs:160-218](), [src/tools/composio.rs:23-40]()**
+**Sources: [src/tools/mod.rs:160-218](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L160-L218), [src/tools/composio.rs:23-40](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/composio.rs#L23-L40)**
 
 ### Security Policy Configuration
 
@@ -360,7 +360,7 @@ let security = Arc::new(SecurityPolicy::from_config(&config.autonomy, &workspace
 let tools = all_tools(&security, /* ... */);
 ```
 
-**Sources: [src/config/schema.rs:2094-2193](), [src/tools/mod.rs:72-86]()**
+**Sources: [src/config/schema.rs:2094-2193](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L2094-L2193), [src/tools/mod.rs:72-86](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L72-L86)**
 
 ---
 
@@ -420,7 +420,7 @@ graph TB
     ConfigStruct --> BuildChannels
 ```
 
-**Sources: [src/config/schema.rs:48-144](), [src/config/schema.rs:1620-1750](), [src/channels/mod.rs:1047-1133](), [src/tools/mod.rs:89-238]()**
+**Sources: [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [src/config/schema.rs:1620-1750](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L1620-L1750), [src/channels/mod.rs:1047-1133](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L1047-L1133), [src/tools/mod.rs:89-238](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/mod.rs#L89-L238)**
 
 ---
 
@@ -446,7 +446,7 @@ Provider credential resolution follows this priority:
 3. Generic env var (`ZEROCLAW_API_KEY` or `OPENROUTER_API_KEY`)
 4. OAuth flow (for supported providers)
 
-**Sources: [src/config/schema.rs:1796-1936](), [src/channels/mod.rs:34-35]()**
+**Sources: [src/config/schema.rs:1796-1936](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L1796-L1936), [src/channels/mod.rs:34-35](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L34-L35)**
 
 For complete environment variable reference, see [Environment Variables](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.2-Environment-Variables).
 
@@ -474,7 +474,7 @@ graph LR
     Step9 --> Save["Save config.toml"]
 ```
 
-**Sources: [src/onboard/wizard.rs:61-196]()**
+**Sources: [src/onboard/wizard.rs:61-196](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L61-L196)**
 
 ### Quick Setup (Non-Interactive)
 
@@ -486,7 +486,7 @@ zeroclaw onboard --api-key "sk-..." --provider openrouter --memory sqlite
 
 This generates a sensible default config instantly without prompts.
 
-**Sources: [src/onboard/wizard.rs:301-463]()**
+**Sources: [src/onboard/wizard.rs:301-463](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L301-L463)**
 
 ---
 
@@ -521,7 +521,7 @@ impl Config {
 
 Validation occurs automatically during `Config::load_or_init()`.
 
-**Sources: [src/config/schema.rs:1752-1794](), [src/config/schema.rs:886-921]()**
+**Sources: [src/config/schema.rs:1752-1794](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L1752-L1794), [src/config/schema.rs:886-921](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L886-L921)**
 
 ---
 
@@ -532,6 +532,6 @@ Validation occurs automatically during `Config::load_or_init()`.
 - **[Secret Management](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.3-Secret-Management)**: Details on ChaCha20-Poly1305 encryption, key management, and secret migration
 - **[Workspace Management](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.4-Workspace-Management)**: Multi-workspace support, active workspace markers, and directory structure
 
-**Sources: [src/config/schema.rs:48-144](), [src/config/mod.rs:1-17](), [src/channels/mod.rs:34-52](), [src/onboard/wizard.rs:61-463]()**
+**Sources: [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [src/config/mod.rs:1-17](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/mod.rs#L1-L17), [src/channels/mod.rs:34-52](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L34-L52), [src/onboard/wizard.rs:61-463](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L61-L463)**
 
 ---

@@ -5,18 +5,18 @@
 
 The following files were used as context for generating this wiki page:
 
-- [Cargo.lock](Cargo.lock)
-- [Cargo.toml](Cargo.toml)
+- [Cargo.lock](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.lock)
+- [Cargo.toml](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml)
 - [LICENSE](LICENSE)
 - [NOTICE](NOTICE)
-- [README.ja.md](README.ja.md)
-- [README.md](README.md)
-- [README.ru.md](README.ru.md)
-- [README.zh-CN.md](README.zh-CN.md)
-- [bootstrap.sh](bootstrap.sh)
-- [src/channels/mod.rs](src/channels/mod.rs)
-- [src/config/schema.rs](src/config/schema.rs)
-- [src/onboard/wizard.rs](src/onboard/wizard.rs)
+- [README.ja.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.ja.md)
+- [README.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md)
+- [README.ru.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.ru.md)
+- [README.zh-CN.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.zh-CN.md)
+- [bootstrap.sh](https://github.com/zeroclaw-labs/zeroclaw/blob/master/bootstrap.sh)
+- [src/channels/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs)
+- [src/config/schema.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs)
+- [src/onboard/wizard.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs)
 
 </details>
 
@@ -43,7 +43,7 @@ ZeroClaw is a native Rust application distributed as a single binary. The only h
 
 **Memory requirements**: Release builds compile with `codegen-units=1` for compatibility with 1GB RAM devices (e.g., Raspberry Pi 3). For faster builds on powerful machines, use `cargo build --profile release-fast`.
 
-Sources: [README.md:99-166](), [Cargo.toml:161-172]()
+Sources: [README.md:99-166](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L99-L166), [Cargo.toml:161-172](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L161-L172)
 
 ## Getting Started Flow
 
@@ -102,7 +102,7 @@ flowchart TD
 
 **Getting Started Flow Diagram**
 
-Sources: [README.md:169-252](), [bootstrap.sh:1-6](), [src/onboard/wizard.rs:61-196]()
+Sources: [README.md:169-252](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L169-L252), [bootstrap.sh:1-6](https://github.com/zeroclaw-labs/zeroclaw/blob/master/bootstrap.sh#L1-L6), [src/onboard/wizard.rs:61-196](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L61-L196)
 
 ## Installation Paths
 
@@ -127,7 +127,7 @@ cd zeroclaw
 
 The bootstrap script delegates to `scripts/bootstrap.sh` and supports toolchain initialization on fresh machines.
 
-Sources: [README.md:173-192](), [bootstrap.sh:1-6]()
+Sources: [README.md:173-192](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L173-L192), [bootstrap.sh:1-6](https://github.com/zeroclaw-labs/zeroclaw/blob/master/bootstrap.sh#L1-L6)
 
 ### Manual Cargo Build
 
@@ -143,7 +143,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 This builds the release binary with optimization level `z` (size), LTO enabled, and debug symbols stripped. The resulting binary is typically 3-9 MB depending on platform and enabled features.
 
-Sources: [README.md:194-202](), [Cargo.toml:161-168]()
+Sources: [README.md:194-202](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L194-L202), [Cargo.toml:161-168](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L161-L168)
 
 ### Pre-built Binaries
 
@@ -170,7 +170,7 @@ This mode invokes `run_quick_setup()` which creates:
 - Minimal scaffold files (IDENTITY.md, AGENTS.md, etc.)
 - Memory backend selection (defaults to SQLite hybrid search)
 
-Sources: [src/onboard/wizard.rs:301-463](), [README.md:203-205]()
+Sources: [src/onboard/wizard.rs:301-463](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L301-L463), [README.md:203-205](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L203-L205)
 
 ### Interactive Wizard
 
@@ -194,7 +194,7 @@ The wizard flow implemented in `run_wizard()` includes:
 
 After completion, the wizard optionally launches channels immediately by setting `ZEROCLAW_AUTOSTART_CHANNELS=1` environment variable.
 
-Sources: [src/onboard/wizard.rs:61-196]()
+Sources: [src/onboard/wizard.rs:61-196](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L61-L196)
 
 ### Channels-Only Repair
 
@@ -206,7 +206,7 @@ zeroclaw onboard --channels-only
 
 This mode loads existing `Config`, re-runs `setup_channels()` only, saves the updated configuration, and optionally launches channels. Useful for fixing authorization issues or adding new channels.
 
-Sources: [src/onboard/wizard.rs:199-255](), [README.md:435-438]()
+Sources: [src/onboard/wizard.rs:199-255](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L199-L255), [README.md:435-438](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L435-L438)
 
 For a complete walkthrough of the wizard steps, configuration options, and troubleshooting common setup issues, see [Onboarding Wizard](https://github.com/zeroclaw-labs/zeroclaw/wiki/02.2-Onboarding-Wizard).
 
@@ -265,7 +265,7 @@ flowchart LR
 
 This diagram shows how TOML configuration keys map to Rust code structures and initialization paths. The `Config::load_or_init()` method reads `config.toml`, deserializes it into the `Config` struct, then the provider factory, memory subsystem, and channel supervisor consume those fields to instantiate concrete implementations of the respective traits.
 
-Sources: [src/config/schema.rs:48-144](), [src/channels/mod.rs:101-123](), [src/channels/traits.rs]()
+Sources: [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144), [src/channels/mod.rs:101-123](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L101-L123), [src/channels/traits.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/traits.rs)
 
 ## First Agent Interaction
 
@@ -299,7 +299,7 @@ The agent command flow:
 5. Invokes `run_tool_call_loop()` which sends messages to LLM and processes tool calls
 6. Returns final response after tool execution completes or max iterations reached
 
-Sources: [src/channels/mod.rs:556-814](), [src/channels/mod.rs:888-1037]()
+Sources: [src/channels/mod.rs:556-814](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L556-L814), [src/channels/mod.rs:888-1037](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L888-L1037)
 
 ### Common First-Run Issues
 
@@ -337,7 +337,7 @@ After initialization, the workspace directory (`~/.zeroclaw/workspace` by defaul
 
 The workspace files use the OpenClaw format by default. To use AIEOS JSON format, set `identity.format = "aieos"` in config.toml.
 
-Sources: [src/channels/mod.rs:846-1027](), [src/config/schema.rs:48-58]()
+Sources: [src/channels/mod.rs:846-1027](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L846-L1027), [src/config/schema.rs:48-58](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L58)
 
 ## Next Steps
 
@@ -408,7 +408,7 @@ For the complete list of available tools and their configuration, see [Tools](ht
 
 For hands-on examples of common workflows (file operations, git commits, cron scheduling, browser automation), see [First Steps](https://github.com/zeroclaw-labs/zeroclaw/wiki/02.3-First-Steps).
 
-Sources: [README.md:492-599](), [src/config/schema.rs:48-144]()
+Sources: [README.md:492-599](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L492-L599), [src/config/schema.rs:48-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L144)
 
 ## Verification Commands
 
@@ -435,7 +435,7 @@ The `doctor` command checks:
 - Channel token validity
 - Tool permissions
 
-Sources: [README.md:226-233]()
+Sources: [README.md:226-233](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L226-L233)
 
 ### Authentication Status
 
@@ -451,7 +451,7 @@ zeroclaw auth refresh --provider openai-codex --profile default
 
 Encrypted auth profiles are stored in `~/.zeroclaw/auth-profiles.json` with the encryption key at `~/.zeroclaw/.secret_key`.
 
-Sources: [README.md:255-298]()
+Sources: [README.md:255-298](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L255-L298)
 
 ### Provider and Model Discovery
 
@@ -470,7 +470,7 @@ zeroclaw models refresh --provider openrouter
 
 Model lists are cached in `workspace/state/models_cache.json` with a 12-hour TTL to minimize API calls.
 
-Sources: [src/onboard/wizard.rs:53-57](), [src/channels/mod.rs:70-71]()
+Sources: [src/onboard/wizard.rs:53-57](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs#L53-L57), [src/channels/mod.rs:70-71](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L70-L71)
 
 ## Troubleshooting Common Setup Issues
 
@@ -483,7 +483,7 @@ Sources: [src/onboard/wizard.rs:53-57](), [src/channels/mod.rs:70-71]()
 - Or use default `cargo build --release` which uses `codegen-units=1` for low-memory compatibility
 - Install required build tools: Visual Studio Build Tools (Windows), build-essential (Linux), Xcode CLI (macOS)
 
-Sources: [Cargo.toml:161-172](), [README.md:99-166]()
+Sources: [Cargo.toml:161-172](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L161-L172), [README.md:99-166](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L99-L166)
 
 ### Configuration Not Found
 
@@ -491,7 +491,7 @@ Sources: [Cargo.toml:161-172](), [README.md:99-166]()
 
 **Solution**: Run `zeroclaw onboard` to create initial configuration. If using a custom workspace, set `ZEROCLAW_WORKSPACE` environment variable.
 
-Sources: [src/config/schema.rs:48-58]()
+Sources: [src/config/schema.rs:48-58](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L48-L58)
 
 ### Channel Authorization Failures
 
@@ -505,7 +505,7 @@ Sources: [src/config/schema.rs:48-58]()
 
 Empty allowlists use deny-by-default policy. Use `["*"]` to allow all (testing only).
 
-Sources: [README.md:398-438](), [src/channels/mod.rs:133-144]()
+Sources: [README.md:398-438](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L398-L438), [src/channels/mod.rs:133-144](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L133-L144)
 
 ### Memory Backend Initialization Failures
 
@@ -517,8 +517,8 @@ Sources: [README.md:398-438](), [src/channels/mod.rs:133-144]()
 - If issue persists, switch to `memory.backend = "none"` temporarily
 - For SQLite lock timeouts, set `memory.sqlite_open_timeout_secs = 30`
 
-Sources: [README.md:346-377]()
+Sources: [README.md:346-377](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L346-L377)
 
-For comprehensive troubleshooting guides including network issues, LLM provider errors, and deployment-specific problems, see the [Troubleshooting](docs/troubleshooting.md) documentation.
+For comprehensive troubleshooting guides including network issues, LLM provider errors, and deployment-specific problems, see the [Troubleshooting](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/troubleshooting.md) documentation.
 
 ---

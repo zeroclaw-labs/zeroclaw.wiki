@@ -20,7 +20,7 @@ The following files were used as context for generating this wiki page:
 
 The Gateway is ZeroClaw's HTTP/WebSocket server that exposes the agent runtime over the network. It provides a RESTful API for external clients to interact with the AI agent, handles webhook integrations (including WhatsApp), and enforces authentication, rate limiting, and request validation.
 
-For information about starting the full autonomous runtime (gateway + channels + heartbeat + scheduler), see the Daemon documentation. For details on the agent's tool execution loop that the gateway invokes, see [Agent Core](#7).
+For information about starting the full autonomous runtime (gateway + channels + heartbeat + scheduler), see the Daemon documentation. For details on the agent's tool execution loop that the gateway invokes, see [Agent Core](https://github.com/zeroclaw-labs/zeroclaw/wiki/07-Agent-Core).
 
 ---
 
@@ -979,9 +979,9 @@ The Gateway is ZeroClaw's HTTP interface, providing:
 
 **Related documentation:**
 - For full autonomous runtime (gateway + channels + scheduler), see the Daemon documentation
-- For agent turn cycle details, see [Agent Core](#7)
-- For security model deep dive, see [Security Model](#3.2)
-- For provider integration, see [Providers](#5)
+- For agent turn cycle details, see [Agent Core](https://github.com/zeroclaw-labs/zeroclaw/wiki/07-Agent-Core)
+- For security model deep dive, see [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model)
+- For provider integration, see [Providers](https://github.com/zeroclaw-labs/zeroclaw/wiki/05-Providers)
 
 **Sources:** [src/gateway/mod.rs:1-1248](), [README.md:218-590]()
 

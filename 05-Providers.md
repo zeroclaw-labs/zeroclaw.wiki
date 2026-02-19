@@ -5,18 +5,18 @@
 
 The following files were used as context for generating this wiki page:
 
-- [Cargo.lock](Cargo.lock)
-- [Cargo.toml](Cargo.toml)
-- [README.md](README.md)
-- [src/providers/anthropic.rs](src/providers/anthropic.rs)
-- [src/providers/compatible.rs](src/providers/compatible.rs)
-- [src/providers/gemini.rs](src/providers/gemini.rs)
-- [src/providers/mod.rs](src/providers/mod.rs)
-- [src/providers/ollama.rs](src/providers/ollama.rs)
-- [src/providers/openai.rs](src/providers/openai.rs)
-- [src/providers/openrouter.rs](src/providers/openrouter.rs)
-- [src/providers/reliable.rs](src/providers/reliable.rs)
-- [src/providers/traits.rs](src/providers/traits.rs)
+- [Cargo.lock](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.lock)
+- [Cargo.toml](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml)
+- [README.md](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md)
+- [src/providers/anthropic.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/anthropic.rs)
+- [src/providers/compatible.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/compatible.rs)
+- [src/providers/gemini.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/gemini.rs)
+- [src/providers/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs)
+- [src/providers/ollama.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/ollama.rs)
+- [src/providers/openai.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/openai.rs)
+- [src/providers/openrouter.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/openrouter.rs)
+- [src/providers/reliable.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/reliable.rs)
+- [src/providers/traits.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/traits.rs)
 
 </details>
 
@@ -38,7 +38,7 @@ The Provider system enables ZeroClaw to interact with any LLM service through a 
 - **Security**: Credential scrubbing from error messages to prevent LLM leakage
 - **Extensibility**: Support for custom OpenAI-compatible and Anthropic-compatible endpoints
 
-Sources: [src/providers/mod.rs:1-1000](), [src/providers/traits.rs:1-450](), [README.md:308-322]()
+Sources: [src/providers/mod.rs:1-1000](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L1-L1000), [src/providers/traits.rs:1-450](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/traits.rs#L1-L450), [README.md:308-322](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L308-L322)
 
 ---
 
@@ -107,7 +107,7 @@ graph TB
 
 **Three-Layer Design Pattern**
 
-Sources: [src/providers/mod.rs:572-840](), [src/providers/reliable.rs:1-250](), [src/providers/router.rs:1-200]()
+Sources: [src/providers/mod.rs:572-840](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L572-L840), [src/providers/reliable.rs:1-250](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/reliable.rs#L1-L250), [src/providers/router.rs:1-200](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/router.rs#L1-L200)
 
 ---
 
@@ -172,7 +172,7 @@ chat_with_history() → chat_with_system() → [Provider Implementation]
 chat() → chat_with_history() → [Provider Implementation]
 ```
 
-Sources: [src/providers/traits.rs:229-350](), [src/providers/traits.rs:52-71]()
+Sources: [src/providers/traits.rs:229-350](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/traits.rs#L229-L350), [src/providers/traits.rs:52-71](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/traits.rs#L52-L71)
 
 ---
 
@@ -230,7 +230,7 @@ flowchart TD
 - Each route has its own resilience wrapper
 - Falls back to `create_resilient_provider()` if no routes configured
 
-Sources: [src/providers/mod.rs:572-590](), [src/providers/mod.rs:781-840](), [src/providers/mod.rs:842-910]()
+Sources: [src/providers/mod.rs:572-590](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L572-L590), [src/providers/mod.rs:781-840](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L781-L840), [src/providers/mod.rs:842-910](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L842-L910)
 
 ---
 
@@ -316,7 +316,7 @@ When `api_key = "minimax-oauth"` is configured, the system attempts to refresh t
 
 Anthropic supports both API keys and OAuth setup tokens (starting with `sk-ant-oat01-`). The provider detects setup tokens and uses the `Authorization: Bearer` header instead of `x-api-key`.
 
-Sources: [src/providers/mod.rs:452-547](), [src/providers/mod.rs:165-278](), [src/providers/anthropic.rs:166-182]()
+Sources: [src/providers/mod.rs:452-547](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L452-L547), [src/providers/mod.rs:165-278](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L165-L278), [src/providers/anthropic.rs:166-182](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/anthropic.rs#L166-L182)
 
 ---
 
@@ -416,7 +416,7 @@ fallbacks = ["anthropic/claude-3.5-sonnet", "anthropic/claude-3-opus"]
 
 When a model fails (exhausted retries across all providers), the system tries the next model in the fallback chain.
 
-Sources: [src/providers/reliable.rs:183-249](), [src/providers/reliable.rs:8-114](), [src/providers/reliable.rs:252-371]()
+Sources: [src/providers/reliable.rs:183-249](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/reliable.rs#L183-L249), [src/providers/reliable.rs:8-114](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/reliable.rs#L8-L114), [src/providers/reliable.rs:252-371](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/reliable.rs#L252-L371)
 
 ---
 
@@ -470,7 +470,7 @@ default_provider = "custom:https://your-api.com"
 default_provider = "anthropic-custom:https://your-api.com"
 ```
 
-Sources: [src/providers/anthropic.rs:10-164](), [src/providers/openai.rs:10-137](), [src/providers/openrouter.rs:10-112](), [src/providers/gemini.rs:10-244](), [src/providers/ollama.rs:6-85](), [src/providers/compatible.rs:17-202](), [src/providers/mod.rs:743-777]()
+Sources: [src/providers/anthropic.rs:10-164](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/anthropic.rs#L10-L164), [src/providers/openai.rs:10-137](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/openai.rs#L10-L137), [src/providers/openrouter.rs:10-112](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/openrouter.rs#L10-L112), [src/providers/gemini.rs:10-244](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/gemini.rs#L10-L244), [src/providers/ollama.rs:6-85](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/ollama.rs#L6-L85), [src/providers/compatible.rs:17-202](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/compatible.rs#L17-L202), [src/providers/mod.rs:743-777](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L743-L777)
 
 ---
 
@@ -516,7 +516,7 @@ OAuth tokens use the internal `cloudcode-pa.googleapis.com/v1internal` endpoint 
 
 The provider detects localhost endpoints and disables authentication automatically, even when `api_key` is configured.
 
-Sources: [src/providers/anthropic.rs:184-230](), [src/providers/gemini.rs:145-164](), [src/providers/ollama.rs:66-113]()
+Sources: [src/providers/anthropic.rs:184-230](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/anthropic.rs#L184-L230), [src/providers/gemini.rs:145-164](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/gemini.rs#L145-L164), [src/providers/ollama.rs:66-113](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/ollama.rs#L66-L113)
 
 ---
 
@@ -575,7 +575,7 @@ let credential = self.credential.as_ref().ok_or_else(|| {
 })?;
 ```
 
-Sources: [src/providers/mod.rs:367-439](), [src/providers/mod.rs:441-450]()
+Sources: [src/providers/mod.rs:367-439](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L367-L439), [src/providers/mod.rs:441-450](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L441-L450)
 
 ---
 
@@ -609,7 +609,7 @@ This pattern enables:
 
 Currently used by `OpenAiCodexProvider` for OAuth token management.
 
-Sources: [src/providers/mod.rs:350-365](), [src/providers/mod.rs:577-589]()
+Sources: [src/providers/mod.rs:350-365](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L350-L365), [src/providers/mod.rs:577-589](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L577-L589)
 
 ---
 
@@ -658,7 +658,7 @@ pub(crate) fn canonical_china_provider_name(name: &str) -> Option<&'static str> 
 }
 ```
 
-Sources: [src/providers/mod.rs:47-348]()
+Sources: [src/providers/mod.rs:47-348](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs#L47-L348)
 
 ---
 
@@ -706,6 +706,6 @@ The parser:
 **Fallback for Thinking Models**:
 Some models (Qwen3, GLM-4) stream reasoning in `reasoning_content` instead of `content`. The parser checks both fields.
 
-Sources: [src/providers/traits.rs:148-171](), [src/providers/compatible.rs:365-485]()
+Sources: [src/providers/traits.rs:148-171](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/traits.rs#L148-L171), [src/providers/compatible.rs:365-485](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/compatible.rs#L365-L485)
 
 ---

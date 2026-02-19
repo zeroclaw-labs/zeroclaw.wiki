@@ -5,12 +5,12 @@
 
 The following files were used as context for generating this wiki page:
 
-- [src/agent/loop_.rs](src/agent/loop_.rs)
-- [src/channels/mod.rs](src/channels/mod.rs)
-- [src/config/schema.rs](src/config/schema.rs)
-- [src/gateway/mod.rs](src/gateway/mod.rs)
-- [src/main.rs](src/main.rs)
-- [src/onboard/wizard.rs](src/onboard/wizard.rs)
+- [src/agent/loop_.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs)
+- [src/channels/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs)
+- [src/config/schema.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs)
+- [src/gateway/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs)
+- [src/main.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/main.rs)
+- [src/onboard/wizard.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/onboard/wizard.rs)
 
 </details>
 
@@ -35,7 +35,7 @@ The Agent Core implements an agentic execution model where the LLM can recursive
 - Support streaming responses to channels
 - Scrub credentials from tool outputs
 
-Sources: [src/agent/loop_.rs:1-1500]()
+Sources: [src/agent/loop_.rs:1-1500](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L1-L1500)
 
 ---
 
@@ -89,7 +89,7 @@ flowchart TB
     AppendResult --> CheckIter
 ```
 
-Sources: [src/agent/loop_.rs:851-1100]()
+Sources: [src/agent/loop_.rs:851-1100](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L851-L1100)
 
 ---
 
@@ -104,7 +104,7 @@ Sources: [src/agent/loop_.rs:851-1100]()
 | `build_context()` | Fetch relevant memory entries | `mem`, `user_msg`, `min_relevance_score` |
 | `build_hardware_context()` | Fetch hardware datasheet context | `rag`, `user_msg`, `boards`, `chunk_limit` |
 
-Sources: [src/agent/loop_.rs:820-863]()
+Sources: [src/agent/loop_.rs:820-863](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L820-L863)
 
 ### Tool Call Parsing
 
@@ -140,7 +140,7 @@ flowchart LR
 | `parse_glm_style_tool_calls()` | `tool_name/param>value` format |
 | `parse_tool_calls_from_json_value()` | OpenAI JSON with `tool_calls` array |
 
-Sources: [src/agent/loop_.rs:595-748](), [src/agent/loop_.rs:750-759](), [src/agent/loop_.rs:512-580]()
+Sources: [src/agent/loop_.rs:595-748](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L595-L748), [src/agent/loop_.rs:750-759](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L750-L759), [src/agent/loop_.rs:512-580](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L512-L580)
 
 ---
 
@@ -177,7 +177,7 @@ sequenceDiagram
 - `COMPACTION_MAX_SOURCE_CHARS = 12000` - Max chars sent to summarizer
 - `COMPACTION_MAX_SUMMARY_CHARS = 2000` - Max chars in stored summary
 
-Sources: [src/agent/loop_.rs:80-205]()
+Sources: [src/agent/loop_.rs:80-205](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L80-L205)
 
 ---
 
@@ -235,7 +235,7 @@ flowchart TB
 
 Files are injected with a per-file size limit (`BOOTSTRAP_MAX_CHARS = 20000`).
 
-Sources: [src/channels/mod.rs:888-1051]()
+Sources: [src/channels/mod.rs:888-1051](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L888-L1051)
 
 ---
 
@@ -281,7 +281,7 @@ sequenceDiagram
     Loop->>Loop: Continue to next iteration
 ```
 
-Sources: [src/agent/loop_.rs:995-1097]()
+Sources: [src/agent/loop_.rs:995-1097](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L995-L1097)
 
 ---
 
@@ -299,7 +299,7 @@ Input:  API_KEY=sk-proj-abc123xyz789def
 Output: API_KEY=sk-p*[REDACTED]
 ```
 
-Sources: [src/agent/loop_.rs:25-77]()
+Sources: [src/agent/loop_.rs:25-77](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L25-L77)
 
 ---
 
@@ -316,7 +316,7 @@ parallel_tools = false        # Execute tools in parallel (experimental)
 tool_dispatcher = "auto"      # "auto" | "sequential" | "parallel"
 ```
 
-Sources: [src/config/schema.rs:243-280]()
+Sources: [src/config/schema.rs:243-280](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L243-L280)
 
 ---
 
@@ -344,7 +344,7 @@ flowchart LR
 - Recall limit: 5 entries per query
 - Auto-save: Optionally store user messages to memory
 
-Sources: [src/agent/loop_.rs:210-233](), [src/channels/mod.rs:443-469]()
+Sources: [src/agent/loop_.rs:210-233](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L210-L233), [src/channels/mod.rs:443-469](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L443-L469)
 
 ---
 
@@ -389,7 +389,7 @@ sequenceDiagram
 **Constants:**
 - `STREAM_CHUNK_MIN_CHARS = 80` - Minimum characters before sending chunk
 
-Sources: [src/channels/mod.rs:636-720]()
+Sources: [src/channels/mod.rs:636-720](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L636-L720)
 
 ---
 
@@ -408,7 +408,7 @@ The agent emits events to the configured observer backend (Prometheus, logs) for
 | `AgentEnd` | Agent turn completes |
 | `Error` | Any error occurs |
 
-Sources: [src/agent/loop_.rs:876-881](), [src/agent/loop_.rs:905-911]()
+Sources: [src/agent/loop_.rs:876-881](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L876-L881), [src/agent/loop_.rs:905-911](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L905-L911)
 
 ---
 
@@ -462,7 +462,7 @@ flowchart TB
 - `route_overrides` - Active provider/model per sender
 - `provider_cache` - Cached provider instances
 
-Sources: [src/channels/mod.rs:556-814]()
+Sources: [src/channels/mod.rs:556-814](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L556-L814)
 
 ---
 
@@ -483,7 +483,7 @@ Telegram and Discord channels support dynamic provider/model switching per sende
 - `set_route_selection()` - Update sender's route
 - `clear_sender_history()` - Reset history on provider switch
 
-Sources: [src/channels/mod.rs:146-234](), [src/channels/mod.rs:365-441]()
+Sources: [src/channels/mod.rs:146-234](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L146-L234), [src/channels/mod.rs:365-441](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L365-L441)
 
 ---
 
@@ -518,7 +518,7 @@ flowchart LR
 
 See [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model) for detailed enforcement rules.
 
-Sources: [src/agent/loop_.rs:995-1045]()
+Sources: [src/agent/loop_.rs:995-1045](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L995-L1045)
 
 ---
 
@@ -540,7 +540,7 @@ The agent implements defensive error handling to prevent cascading failures:
 Details: Authentication failed (invalid API key)
 ```
 
-Sources: [src/channels/mod.rs:769-813]()
+Sources: [src/channels/mod.rs:769-813](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L769-L813)
 
 ---
 
@@ -548,17 +548,17 @@ Sources: [src/channels/mod.rs:769-813]()
 
 | Concept | Code Entity | Location |
 |---------|-------------|----------|
-| Main loop | `run_tool_call_loop()` | [src/agent/loop_.rs:851-1100]() |
-| Single turn | `agent_turn()` | [src/agent/loop_.rs:820-846]() |
-| Tool parsing | `parse_tool_calls()` | [src/agent/loop_.rs:595-748]() |
-| History compaction | `auto_compact_history()` | [src/agent/loop_.rs:158-205]() |
-| Memory context | `build_context()` | [src/agent/loop_.rs:210-233]() |
-| Hardware RAG | `build_hardware_context()` | [src/agent/loop_.rs:237-273]() |
-| System prompt | `build_system_prompt()` | [src/channels/mod.rs:888-1051]() |
-| Message processing | `process_channel_message()` | [src/channels/mod.rs:556-814]() |
-| Tool execution | `Tool::execute()` trait | [src/tools/traits.rs]() |
-| Credential scrubbing | `scrub_credentials()` | [src/agent/loop_.rs:45-77]() |
-| Config struct | `AgentConfig` | [src/config/schema.rs:243-280]() |
+| Main loop | `run_tool_call_loop()` | [src/agent/loop_.rs:851-1100](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L851-L1100) |
+| Single turn | `agent_turn()` | [src/agent/loop_.rs:820-846](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L820-L846) |
+| Tool parsing | `parse_tool_calls()` | [src/agent/loop_.rs:595-748](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L595-L748) |
+| History compaction | `auto_compact_history()` | [src/agent/loop_.rs:158-205](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L158-L205) |
+| Memory context | `build_context()` | [src/agent/loop_.rs:210-233](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L210-L233) |
+| Hardware RAG | `build_hardware_context()` | [src/agent/loop_.rs:237-273](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L237-L273) |
+| System prompt | `build_system_prompt()` | [src/channels/mod.rs:888-1051](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L888-L1051) |
+| Message processing | `process_channel_message()` | [src/channels/mod.rs:556-814](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L556-L814) |
+| Tool execution | `Tool::execute()` trait | [src/tools/traits.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tools/traits.rs) |
+| Credential scrubbing | `scrub_credentials()` | [src/agent/loop_.rs:45-77](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L45-L77) |
+| Config struct | `AgentConfig` | [src/config/schema.rs:243-280](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config/schema.rs#L243-L280) |
 
 ---
 
@@ -584,6 +584,6 @@ Sources: [src/channels/mod.rs:769-813]()
 - Max in-flight: 8-64 messages (scales with channel count)
 - Timeout: 300s per message (supports slow local LLMs)
 
-Sources: [src/channels/mod.rs:61-69](), [src/agent/loop_.rs:19-23]()
+Sources: [src/channels/mod.rs:61-69](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/mod.rs#L61-L69), [src/agent/loop_.rs:19-23](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/agent/loop_.rs#L19-L23)
 
 ---
