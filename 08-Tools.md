@@ -23,9 +23,9 @@ The following files were used as context for generating this wiki page:
 This page documents ZeroClaw's tool system, which provides the agent with 70+ capabilities spanning file operations, memory management, browser automation, external integrations, hardware control, and sub-agent orchestration. Tools are the primary mechanism by which the agent interacts with the external world.
 
 For information about:
-- Tool execution security and authorization, see [Security Model](#3.2)
-- How tools are invoked during the agent turn cycle, see [Tool Execution](#7.2)
-- Specific tool configurations, see [Configuration File Reference](#4.1)
+- Tool execution security and authorization, see [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model)
+- How tools are invoked during the agent turn cycle, see [Tool Execution](https://github.com/zeroclaw-labs/zeroclaw/wiki/07.2-Tool-Execution)
+- Specific tool configurations, see [Configuration File Reference](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.1-Configuration-File-Reference)
 
 ## Tool Architecture
 

@@ -24,10 +24,10 @@ The following files were used as context for generating this wiki page:
 This page documents ZeroClaw's high-level system design, showing how the five core components—**Agent**, **Channels**, **Providers**, **Tools**, and **Memory**—interact to process user messages and execute tool calls. It covers the trait-driven architecture, the message processing lifecycle, and the configuration system that orchestrates initialization.
 
 For detailed information on specific subsystems:
-- **Trait implementations and pluggability**: See [Trait-Driven Design](#3.1)
-- **Security layers and enforcement**: See [Security Model](#3.2)
-- **Complete message processing flow**: See [Message Processing Flow](#3.3)
-- **Configuration file format**: See [Configuration](#4)
+- **Trait implementations and pluggability**: See [Trait-Driven Design](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.1-Trait-Driven-Design)
+- **Security layers and enforcement**: See [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model)
+- **Complete message processing flow**: See [Message Processing Flow](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.3-Message-Processing-Flow)
+- **Configuration file format**: See [Configuration](https://github.com/zeroclaw-labs/zeroclaw/wiki/04-Configuration)
 
 ---
 

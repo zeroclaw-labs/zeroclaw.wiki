@@ -24,7 +24,7 @@ The following files were used as context for generating this wiki page:
 
 This document describes the Provider system, which abstracts LLM APIs behind a unified interface. ZeroClaw supports 28+ built-in providers and custom endpoints via a trait-driven architecture. The system includes automatic retry logic, credential management, and multi-provider fallback chains.
 
-For information about configuring providers in `config.toml`, see [Configuration File Reference](#4.1). For streaming responses and tool calling behavior, see [Tool Calling Architecture](#5.4).
+For information about configuring providers in `config.toml`, see [Configuration File Reference](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.1-Configuration-File-Reference). For streaming responses and tool calling behavior, see [Tool Calling Architecture](https://github.com/zeroclaw-labs/zeroclaw/wiki/05.4-Tool-Calling-Architecture).
 
 ---
 

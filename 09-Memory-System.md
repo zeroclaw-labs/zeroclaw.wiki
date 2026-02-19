@@ -21,7 +21,7 @@ The following files were used as context for generating this wiki page:
 
 This page documents ZeroClaw's memory system — the persistent storage layer that allows agents to recall and save information across conversations. The Memory trait provides a pluggable architecture where different storage backends can be swapped through configuration.
 
-For detailed comparison of specific backend implementations, see [Memory Backends](#9.1). For the technical details of hybrid search (vector + keyword), see [Hybrid Search](#9.2). For the export/import system that preserves core memories in Git-visible Markdown, see [Memory Snapshot](#9.3).
+For detailed comparison of specific backend implementations, see [Memory Backends](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.1-Memory-Backends). For the technical details of hybrid search (vector + keyword), see [Hybrid Search](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.2-Hybrid-Search). For the export/import system that preserves core memories in Git-visible Markdown, see [Memory Snapshot](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.3-Memory-Snapshot).
 
 ## Architecture Overview
 
@@ -354,7 +354,7 @@ The user prefers Rust for systems programming.
 
 **Auto-Hydration:** If `brain.db` is missing or empty but `MEMORY_SNAPSHOT.md` exists, the agent automatically re-indexes all entries back into a fresh SQLite database on startup. This "atomic soul recovery" ensures the agent never loses its identity.
 
-See [Memory Snapshot](#9.3) for implementation details.
+See [Memory Snapshot](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.3-Memory-Snapshot) for implementation details.
 
 Sources: [src/memory/snapshot.rs:1-90](), [src/memory/snapshot.rs:180-199]()
 
@@ -396,7 +396,7 @@ Sources: [README.md:346-376](), [src/memory/snapshot.rs:136-139]()
 | **Snapshot Export** | ✅ Yes | ❌ No | ❌ No | ✅ Native | ❌ N/A |
 | **Setup Complexity** | Low | Medium | High | Low | None |
 
-For detailed analysis and usage guidelines for each backend, see [Memory Backends](#9.1).
+For detailed analysis and usage guidelines for each backend, see [Memory Backends](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.1-Memory-Backends).
 
 Sources: [README.md:330-376]()
 
@@ -469,8 +469,8 @@ Sources: [README.md:346-376]()
 
 **Next Steps:**
 
-- [Memory Backends](#9.1) — Detailed comparison and usage guidelines for each backend
-- [Hybrid Search](#9.2) — Deep dive into vector + keyword merge algorithm
-- [Memory Snapshot](#9.3) — Export/import system implementation details
+- [Memory Backends](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.1-Memory-Backends) — Detailed comparison and usage guidelines for each backend
+- [Hybrid Search](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.2-Hybrid-Search) — Deep dive into vector + keyword merge algorithm
+- [Memory Snapshot](https://github.com/zeroclaw-labs/zeroclaw/wiki/09.3-Memory-Snapshot) — Export/import system implementation details
 
 ---

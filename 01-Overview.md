@@ -18,7 +18,7 @@ The following files were used as context for generating this wiki page:
 
 ## Purpose and Scope
 
-This document introduces ZeroClaw: its purpose, design philosophy, and high-level architecture. It explains what ZeroClaw is, why it exists, and how its major components fit together. For installation instructions and initial setup, see [Getting Started](#2). For detailed subsystem documentation, see [Core Architecture](#3) and subsequent sections.
+This document introduces ZeroClaw: its purpose, design philosophy, and high-level architecture. It explains what ZeroClaw is, why it exists, and how its major components fit together. For installation instructions and initial setup, see [Getting Started](https://github.com/zeroclaw-labs/zeroclaw/wiki/02-Getting-Started). For detailed subsystem documentation, see [Core Architecture](https://github.com/zeroclaw-labs/zeroclaw/wiki/03-Core-Architecture) and subsequent sections.
 
 ---
 
@@ -521,10 +521,10 @@ Sources: [src/config/schema.rs:48-144](), [src/onboard/wizard.rs:61-196](), [src
 
 This overview has introduced ZeroClaw's purpose, design philosophy, and high-level architecture. For hands-on setup:
 
-- **Installation & Setup:** See [Getting Started](#2) for installation instructions and the onboarding wizard
-- **Configuration Details:** See [Configuration](#4) for complete config.toml reference
-- **Architecture Deep-Dive:** See [Core Architecture](#3) for subsystem internals
-- **Security Model:** See [Security Model](#3.2) for the five-layer defense architecture
+- **Installation & Setup:** See [Getting Started](https://github.com/zeroclaw-labs/zeroclaw/wiki/02-Getting-Started) for installation instructions and the onboarding wizard
+- **Configuration Details:** See [Configuration](https://github.com/zeroclaw-labs/zeroclaw/wiki/04-Configuration) for complete config.toml reference
+- **Architecture Deep-Dive:** See [Core Architecture](https://github.com/zeroclaw-labs/zeroclaw/wiki/03-Core-Architecture) for subsystem internals
+- **Security Model:** See [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model) for the five-layer defense architecture
 
 To start using ZeroClaw immediately:
 

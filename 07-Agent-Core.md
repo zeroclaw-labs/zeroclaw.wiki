@@ -18,7 +18,7 @@ The following files were used as context for generating this wiki page:
 
 The Agent Core is ZeroClaw's central reasoning engine that orchestrates the iterative tool-calling loop between LLM providers and tool execution. It manages conversation history, memory integration, security enforcement, and response generation across all entry points (CLI, channels, gateway).
 
-For provider-specific configurations, see [Providers](#5). For tool execution details, see [Tools](#8). For security enforcement, see [Security Model](#3.2).
+For provider-specific configurations, see [Providers](https://github.com/zeroclaw-labs/zeroclaw/wiki/05-Providers). For tool execution details, see [Tools](https://github.com/zeroclaw-labs/zeroclaw/wiki/08-Tools). For security enforcement, see [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model).
 
 ---
 
@@ -516,7 +516,7 @@ flowchart LR
     Approved -->|No| Deny
 ```
 
-See [Security Model](#3.2) for detailed enforcement rules.
+See [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model) for detailed enforcement rules.
 
 Sources: [src/agent/loop_.rs:995-1045]()
 

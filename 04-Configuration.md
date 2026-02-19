@@ -18,7 +18,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-This page provides an overview of ZeroClaw's configuration system, including how configuration is loaded, the priority hierarchy of configuration sources, and how config integrates with major subsystems. For detailed reference of all configuration options, see [Configuration File Reference](#4.1). For environment variable overrides, see [Environment Variables](#4.2). For encrypted secret storage, see [Secret Management](#4.3). For workspace directory structure and management, see [Workspace Management](#4.4).
+This page provides an overview of ZeroClaw's configuration system, including how configuration is loaded, the priority hierarchy of configuration sources, and how config integrates with major subsystems. For detailed reference of all configuration options, see [Configuration File Reference](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.1-Configuration-File-Reference). For environment variable overrides, see [Environment Variables](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.2-Environment-Variables). For encrypted secret storage, see [Secret Management](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.3-Secret-Management). For workspace directory structure and management, see [Workspace Management](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.4-Workspace-Management).
 
 ---
 
@@ -233,7 +233,7 @@ The workspace directory serves multiple purposes:
 
 **Sources: [src/channels/mod.rs:846-1027](), [src/onboard/wizard.rs:769-824]()**
 
-For multi-workspace setups and workspace switching, see [Workspace Management](#4.4).
+For multi-workspace setups and workspace switching, see [Workspace Management](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.4-Workspace-Management).
 
 ---
 
@@ -448,7 +448,7 @@ Provider credential resolution follows this priority:
 
 **Sources: [src/config/schema.rs:1796-1936](), [src/channels/mod.rs:34-35]()**
 
-For complete environment variable reference, see [Environment Variables](#4.2).
+For complete environment variable reference, see [Environment Variables](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.2-Environment-Variables).
 
 ---
 
@@ -527,10 +527,10 @@ Validation occurs automatically during `Config::load_or_init()`.
 
 ## Related Pages
 
-- **[Configuration File Reference](#4.1)**: Complete reference for all `config.toml` sections and fields
-- **[Environment Variables](#4.2)**: Full list of supported environment variable overrides
-- **[Secret Management](#4.3)**: Details on ChaCha20-Poly1305 encryption, key management, and secret migration
-- **[Workspace Management](#4.4)**: Multi-workspace support, active workspace markers, and directory structure
+- **[Configuration File Reference](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.1-Configuration-File-Reference)**: Complete reference for all `config.toml` sections and fields
+- **[Environment Variables](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.2-Environment-Variables)**: Full list of supported environment variable overrides
+- **[Secret Management](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.3-Secret-Management)**: Details on ChaCha20-Poly1305 encryption, key management, and secret migration
+- **[Workspace Management](https://github.com/zeroclaw-labs/zeroclaw/wiki/04.4-Workspace-Management)**: Multi-workspace support, active workspace markers, and directory structure
 
 **Sources: [src/config/schema.rs:48-144](), [src/config/mod.rs:1-17](), [src/channels/mod.rs:34-52](), [src/onboard/wizard.rs:61-463]()**
 

@@ -26,7 +26,7 @@ The following files were used as context for generating this wiki page:
 
 This page provides a high-level overview of the ZeroClaw setup process, from prerequisites through your first agent interaction. It serves as the entry point for new users who want to understand the overall flow before diving into specific setup steps.
 
-For detailed installation instructions including platform-specific requirements, see [Installation](#2.1). For a complete walkthrough of the configuration wizard, see [Onboarding Wizard](#2.2). For examples of common usage patterns after setup, see [First Steps](#2.3).
+For detailed installation instructions including platform-specific requirements, see [Installation](https://github.com/zeroclaw-labs/zeroclaw/wiki/02.1-Installation). For a complete walkthrough of the configuration wizard, see [Onboarding Wizard](https://github.com/zeroclaw-labs/zeroclaw/wiki/02.2-Onboarding-Wizard). For examples of common usage patterns after setup, see [First Steps](https://github.com/zeroclaw-labs/zeroclaw/wiki/02.3-First-Steps).
 
 ## Prerequisites Overview
 
@@ -149,7 +149,7 @@ Sources: [README.md:194-202](), [Cargo.toml:161-168]()
 
 Release binaries are published for major platforms. Download from GitHub releases and place in your PATH. This skips compilation but requires manual dependency management for channels (e.g., system libraries for Telegram, Discord).
 
-For detailed platform-specific instructions, prerequisite installation, and troubleshooting compilation issues, see [Installation](#2.1).
+For detailed platform-specific instructions, prerequisite installation, and troubleshooting compilation issues, see [Installation](https://github.com/zeroclaw-labs/zeroclaw/wiki/02.1-Installation).
 
 ## Configuration Initialization
 
@@ -208,7 +208,7 @@ This mode loads existing `Config`, re-runs `setup_channels()` only, saves the up
 
 Sources: [src/onboard/wizard.rs:199-255](), [README.md:435-438]()
 
-For a complete walkthrough of the wizard steps, configuration options, and troubleshooting common setup issues, see [Onboarding Wizard](#2.2).
+For a complete walkthrough of the wizard steps, configuration options, and troubleshooting common setup issues, see [Onboarding Wizard](https://github.com/zeroclaw-labs/zeroclaw/wiki/02.2-Onboarding-Wizard).
 
 ## Configuration to Code Entity Mapping
 
@@ -310,7 +310,7 @@ Sources: [src/channels/mod.rs:556-814](), [src/channels/mod.rs:888-1037]()
 | Invalid model | `Error: Model not found` | Verify model ID with `zeroclaw models list --provider openrouter` |
 | Memory backend failure | `Error: Failed to open SQLite database` | Check workspace permissions, disk space, or switch to `memory.backend = "none"` |
 
-For detailed troubleshooting steps, see [Troubleshooting](#13.3) in the documentation.
+For detailed troubleshooting steps, see [Troubleshooting](https://github.com/zeroclaw-labs/zeroclaw/wiki/13.3-Production-Configuration) in the documentation.
 
 ## Workspace Structure
 
@@ -355,7 +355,7 @@ zeroclaw daemon
 zeroclaw gateway  # binds to 127.0.0.1:3000 by default
 ```
 
-Channel configuration requires platform-specific tokens and allowlists. See [Channel Implementations](#6.2) for setup instructions.
+Channel configuration requires platform-specific tokens and allowlists. See [Channel Implementations](https://github.com/zeroclaw-labs/zeroclaw/wiki/06.2-Channel-Implementations) for setup instructions.
 
 ### Configure Security
 
@@ -369,7 +369,7 @@ allowed_commands = ["git", "npm", "cargo"]
 forbidden_paths = ["/etc", "/root", "/proc", "/sys"]
 ```
 
-The `SecurityPolicy` enforces these constraints at tool execution time. See [Security Model](#3.2) for details.
+The `SecurityPolicy` enforces these constraints at tool execution time. See [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model) for details.
 
 ### Set Up Memory
 
@@ -384,7 +384,7 @@ vector_weight = 0.7
 keyword_weight = 0.3
 ```
 
-The memory system combines vector similarity (cosine) with FTS5 keyword search (BM25). See [Memory System](#9) for architecture details.
+The memory system combines vector similarity (cosine) with FTS5 keyword search (BM25). See [Memory System](https://github.com/zeroclaw-labs/zeroclaw/wiki/09-Memory-System) for architecture details.
 
 ### Add Tools
 
@@ -404,9 +404,9 @@ enabled = true
 allowed_domains = ["api.example.com"]
 ```
 
-For the complete list of available tools and their configuration, see [Tools](#8).
+For the complete list of available tools and their configuration, see [Tools](https://github.com/zeroclaw-labs/zeroclaw/wiki/08-Tools).
 
-For hands-on examples of common workflows (file operations, git commits, cron scheduling, browser automation), see [First Steps](#2.3).
+For hands-on examples of common workflows (file operations, git commits, cron scheduling, browser automation), see [First Steps](https://github.com/zeroclaw-labs/zeroclaw/wiki/02.3-First-Steps).
 
 Sources: [README.md:492-599](), [src/config/schema.rs:48-144]()
 

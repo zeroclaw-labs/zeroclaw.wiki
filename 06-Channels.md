@@ -27,10 +27,10 @@ The following files were used as context for generating this wiki page:
 Channels are ZeroClaw's pluggable communication interfaces that connect the agent to external messaging platforms. Each channel implements the `Channel` trait, providing a uniform interface for receiving messages from users and sending responses back through the appropriate platform (Telegram, Discord, Slack, Email, etc.). The channel system handles message routing, per-sender conversation history, allowlist-based security, and optional streaming responses.
 
 For detailed information about:
-- The trait interface and message dispatching architecture, see [Channel Architecture](#6.1)
-- Individual platform implementations, see [Channel Implementations](#6.2)  
-- Security controls and access management, see [Channel Security](#6.3)
-- Per-sender model selection, see [Runtime Model Switching](#6.4)
+- The trait interface and message dispatching architecture, see [Channel Architecture](https://github.com/zeroclaw-labs/zeroclaw/wiki/06.1-Channel-Architecture)
+- Individual platform implementations, see [Channel Implementations](https://github.com/zeroclaw-labs/zeroclaw/wiki/06.2-Channel-Implementations)  
+- Security controls and access management, see [Channel Security](https://github.com/zeroclaw-labs/zeroclaw/wiki/06.3-Channel-Security)
+- Per-sender model selection, see [Runtime Model Switching](https://github.com/zeroclaw-labs/zeroclaw/wiki/06.4-Runtime-Model-Switching)
 
 **Sources:** [src/channels/mod.rs:1-32](), [src/channels/traits.rs:1-103]()
 
