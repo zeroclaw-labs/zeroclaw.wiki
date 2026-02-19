@@ -18,7 +18,7 @@ The following files were used as context for generating this wiki page:
 
 The Scheduler is ZeroClaw's cron job execution engine that runs both shell commands and agent prompts on configurable schedules. It enforces security policies, handles retries with exponential backoff, and can deliver results to configured channels. For information about creating and managing cron jobs via tools, see [Core Tools](https://github.com/zeroclaw-labs/zeroclaw/wiki/08.1-Core-Tools). For cron job configuration syntax, see [Cron Job Configuration](https://github.com/zeroclaw-labs/zeroclaw/wiki/11.1-Cron-Job-Configuration).
 
-**Sources:** [src/cron/scheduler.rs:1-748]()
+**Sources:** [src/cron/scheduler.rs:1-748](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L1-L748)
 
 ---
 
@@ -28,7 +28,7 @@ The Scheduler operates as a continuous polling loop that queries the database fo
 
 The scheduler runs as part of the daemon mode (`zeroclaw daemon`) and maintains health status that can be queried via the health check endpoints.
 
-**Sources:** [src/cron/scheduler.rs:21-45]()
+**Sources:** [src/cron/scheduler.rs:21-45](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L21-L45)
 
 ---
 
@@ -71,7 +71,7 @@ flowchart TD
     style Persist fill:#e1ffe1
 ```
 
-**Sources:** [src/cron/scheduler.rs:21-117]()
+**Sources:** [src/cron/scheduler.rs:21-117](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L21-L117)
 
 ---
 
@@ -84,7 +84,7 @@ The scheduler supports two distinct job types, each with different execution sem
 | `JobType::Shell` | `tokio::process::Command` via `sh -lc` | 120s (configurable) | Process-isolated | System commands, scripts, file operations |
 | `JobType::Agent` | `crate::agent::run()` with prompt | Provider-dependent | Main or Isolated session | LLM-driven tasks, summarization, monitoring |
 
-**Sources:** [src/cron/scheduler.rs:52-150]()
+**Sources:** [src/cron/scheduler.rs:52-150](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L52-L150)
 
 ### Shell Jobs
 
@@ -120,7 +120,7 @@ sequenceDiagram
     Proc-->>Sched: ExitStatus + output
 ```
 
-**Sources:** [src/cron/scheduler.rs:377-467]()
+**Sources:** [src/cron/scheduler.rs:377-467](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L377-L467)
 
 ### Agent Jobs
 
@@ -131,7 +131,7 @@ Agent jobs execute prompts through the full agent turn cycle, inheriting all too
 - **Session targeting**: `SessionTarget::Main` (shared history) or `SessionTarget::Isolated` (ephemeral)
 - **Full tool access**: Agent jobs can invoke any registered tool, subject to security policies
 
-**Sources:** [src/cron/scheduler.rs:119-150]()
+**Sources:** [src/cron/scheduler.rs:119-150](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L119-L150)
 
 ---
 
@@ -167,7 +167,7 @@ flowchart LR
     style Execute fill:#ccffcc
 ```
 
-**Sources:** [src/cron/scheduler.rs:391-433]()
+**Sources:** [src/cron/scheduler.rs:391-433](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L391-L433)
 
 ### Path Validation Algorithm
 
@@ -182,7 +182,7 @@ The `forbidden_path_argument()` function implements sophisticated path extractio
 
 This prevents command injection via path arguments like `cat /etc/passwd` or `rm -rf /sys`.
 
-**Sources:** [src/cron/scheduler.rs:319-375]()
+**Sources:** [src/cron/scheduler.rs:319-375](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L319-L375)
 
 ---
 
@@ -227,7 +227,7 @@ flowchart TD
 - Security policy violations (deterministic rejections)
 - Rate limit exhaustion
 
-**Sources:** [src/cron/scheduler.rs:52-85]()
+**Sources:** [src/cron/scheduler.rs:52-85](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L52-L85)
 
 ---
 
@@ -286,7 +286,7 @@ sequenceDiagram
     end
 ```
 
-**Sources:** [src/cron/scheduler.rs:240-317]()
+**Sources:** [src/cron/scheduler.rs:240-317](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L240-L317)
 
 ---
 
@@ -299,7 +299,7 @@ Jobs with `schedule = At { at: DateTime }` and `delete_after_run = true` exhibit
 - **On success**: Job is deleted via `remove_job(config, &job.id)`
 - **On failure**: Job is disabled via `update_job()` with `enabled = false`, preserving failure history
 
-**Sources:** [src/cron/scheduler.rs:181-207]()
+**Sources:** [src/cron/scheduler.rs:181-207](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L181-L207)
 
 ### Recurring Jobs
 
@@ -309,7 +309,7 @@ Recurring jobs (`Every { every_ms }` or `Cron { expr }`) follow this persistence
 2. **Update state**: `reschedule_after_run(config, job, success, output)` calculates next run time
 3. **Prune history**: Old run records are kept according to retention policy (implementation-dependent)
 
-**Sources:** [src/cron/scheduler.rs:152-207]()
+**Sources:** [src/cron/scheduler.rs:152-207](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L152-L207)
 
 ### High-Frequency Agent Job Warning
 
@@ -334,7 +334,7 @@ fn warn_if_high_frequency_agent_job(job: &CronJob) {
 }
 ```
 
-**Sources:** [src/cron/scheduler.rs:213-238]()
+**Sources:** [src/cron/scheduler.rs:213-238](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L213-L238)
 
 ---
 
@@ -359,7 +359,7 @@ provider_backoff_ms = 200    # Initial backoff for exponential retry
 | `MIN_POLL_SECONDS` | 5 | Minimum safe polling interval |
 | `SHELL_JOB_TIMEOUT_SECS` | 120 | Shell command execution timeout |
 
-**Sources:** [src/cron/scheduler.rs:18-22]()
+**Sources:** [src/cron/scheduler.rs:18-22](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L18-L22)
 
 ---
 
@@ -389,7 +389,7 @@ flowchart LR
 - `record_run()` inserts execution history into `cron_runs` table
 - `reschedule_after_run()` updates `next_run` timestamp based on schedule type
 
-**Sources:** [src/cron/scheduler.rs:5-8](), [src/cron/scheduler.rs:34-45]()
+**Sources:** [src/cron/scheduler.rs:5-8](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L5-L8), [src/cron/scheduler.rs:34-45](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L34-L45)
 
 ---
 
@@ -410,7 +410,7 @@ crate::health::mark_component_error("scheduler", format!("job {job_id} failed"))
 
 Health status can be queried via the gateway's `/health` endpoint or through the health check system.
 
-**Sources:** [src/cron/scheduler.rs:29-108]()
+**Sources:** [src/cron/scheduler.rs:29-108](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L29-L108)
 
 ---
 
@@ -433,7 +433,7 @@ The scheduler distinguishes between recoverable and non-recoverable errors:
 - Job execution failures are persisted but don't crash the scheduler loop
 - Delivery failures respect `best_effort` flag
 
-**Sources:** [src/cron/scheduler.rs:52-85](), [src/cron/scheduler.rs:162-169]()
+**Sources:** [src/cron/scheduler.rs:52-85](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L52-L85), [src/cron/scheduler.rs:162-169](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L162-L169)
 
 ---
 
@@ -442,13 +442,13 @@ The scheduler distinguishes between recoverable and non-recoverable errors:
 The scheduler has comprehensive test coverage including:
 
 ### Unit Tests
-- Shell job success/failure scenarios ([src/cron/scheduler.rs:513-537]())
-- Timeout enforcement ([src/cron/scheduler.rs:539-551]())
-- Security policy enforcement (command allowlist, path restrictions, autonomy levels) ([src/cron/scheduler.rs:553-608]())
-- Retry with recovery ([src/cron/scheduler.rs:610-644]())
-- Agent job error handling ([src/cron/scheduler.rs:646-660]())
-- One-shot job lifecycle ([src/cron/scheduler.rs:679-728]())
-- Delivery configuration ([src/cron/scheduler.rs:730-746]())
+- Shell job success/failure scenarios ([src/cron/scheduler.rs:513-537](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L513-L537))
+- Timeout enforcement ([src/cron/scheduler.rs:539-551](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L539-L551))
+- Security policy enforcement (command allowlist, path restrictions, autonomy levels) ([src/cron/scheduler.rs:553-608](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L553-L608))
+- Retry with recovery ([src/cron/scheduler.rs:610-644](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L610-L644))
+- Agent job error handling ([src/cron/scheduler.rs:646-660](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L646-L660))
+- One-shot job lifecycle ([src/cron/scheduler.rs:679-728](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L679-L728))
+- Delivery configuration ([src/cron/scheduler.rs:730-746](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L730-L746))
 
 ### Integration Tests
 The scheduler is tested end-to-end in daemon mode tests that verify:
@@ -456,7 +456,7 @@ The scheduler is tested end-to-end in daemon mode tests that verify:
 - Jobs execute at scheduled times (within polling window)
 - Security policies are enforced across job types
 
-**Sources:** [src/cron/scheduler.rs:469-747]()
+**Sources:** [src/cron/scheduler.rs:469-747](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L469-L747)
 
 ---
 
@@ -480,12 +480,12 @@ The security policy's `record_action()` enforces `max_actions_per_hour` across:
 
 This prevents runaway scheduled jobs from exhausting quotas.
 
-**Sources:** [src/cron/scheduler.rs:391-433]()
+**Sources:** [src/cron/scheduler.rs:391-433](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L391-L433)
 
 ### Workspace Scoping
 
 All shell jobs execute with `current_dir(&config.workspace_dir)`, preventing directory traversal outside the configured workspace. Combined with path validation, this creates a defense-in-depth boundary.
 
-**Sources:** [src/cron/scheduler.rs:438]()
+**Sources:** [src/cron/scheduler.rs:438](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/cron/scheduler.rs#L438)
 
 ---

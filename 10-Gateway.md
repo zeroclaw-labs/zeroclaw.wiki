@@ -26,7 +26,7 @@ For information about starting the full autonomous runtime (gateway + channels +
 
 ## Overview
 
-The Gateway is implemented as an Axum-based HTTP server ([src/gateway/mod.rs]()), replacing earlier raw TCP implementations to ensure proper HTTP/1.1 compliance, request timeouts, and body size validation.
+The Gateway is implemented as an Axum-based HTTP server ([src/gateway/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs)), replacing earlier raw TCP implementations to ensure proper HTTP/1.1 compliance, request timeouts, and body size validation.
 
 **Key responsibilities:**
 - Expose HTTP endpoints for message submission and health checks
@@ -39,7 +39,7 @@ The Gateway is implemented as an Axum-based HTTP server ([src/gateway/mod.rs]())
 
 **Default binding:** The gateway binds to `127.0.0.1:3000` by default and refuses public binds (`0.0.0.0`) unless a tunnel is configured or `allow_public_bind = true` is explicitly set.
 
-**Sources:** [src/gateway/mod.rs:1-505](), [README.md:218-226]()
+**Sources:** [src/gateway/mod.rs:1-505](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L1-L505), [README.md:218-226](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L218-L226)
 
 ---
 
@@ -123,7 +123,7 @@ graph TB
 
 **Gateway Component Hierarchy**
 
-**Sources:** [src/gateway/mod.rs:260-505]()
+**Sources:** [src/gateway/mod.rs:260-505](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L260-L505)
 
 ---
 
@@ -160,7 +160,7 @@ graph LR
   - Active tunnel (Cloudflare/Tailscale/ngrok), OR
   - Explicit `allow_public_bind = true` in config (NOT recommended)
 
-**Sources:** [src/gateway/mod.rs:284-292](), [src/security/pairing.rs]()
+**Sources:** [src/gateway/mod.rs:284-292](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L284-L292), [src/security/pairing.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/security/pairing.rs)
 
 ---
 
@@ -219,7 +219,7 @@ sequenceDiagram
 - Lockout after 3 failed pairing attempts (5-minute cooldown)
 - Persists paired tokens to `config.toml` for restart durability
 
-**Sources:** [src/gateway/mod.rs:393-412, 545-612](), [src/security/pairing.rs]()
+**Sources:** [src/gateway/mod.rs:393-412, 545-612](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L393-L412), [src/security/pairing.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/security/pairing.rs)
 
 ---
 
@@ -267,7 +267,7 @@ graph TB
 **Rate limiter behavior:**
 - **Sliding window:** Tracks timestamps per client IP, retains only requests within the last 60 seconds
 - **Cardinality bound:** Limits memory usage by evicting least-recently-used IPs when `max_keys` is exceeded
-- **Periodic sweep:** Clears stale entries every 5 minutes ([src/gateway/mod.rs:64]())
+- **Periodic sweep:** Clears stale entries every 5 minutes ([src/gateway/mod.rs:64](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L64))
 - **Configurable limits:**
   - `gateway.pair_rate_limit_per_minute` (default: 0 = unlimited)
   - `gateway.webhook_rate_limit_per_minute` (default: 0 = unlimited)
@@ -278,7 +278,7 @@ graph TB
 - Otherwise: Use peer socket IP
 - **Security note:** Only enable `trust_forwarded_headers` when behind a trusted reverse proxy
 
-**Sources:** [src/gateway/mod.rs:64-158, 220-257, 400-405, 547-559, 621-636]()
+**Sources:** [src/gateway/mod.rs:64-158, 220-257, 400-405, 547-559, 621-636](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L64-L158)
 
 ---
 
@@ -293,7 +293,7 @@ The gateway supports **idempotent webhook delivery** via the `X-Idempotency-Key`
 | **Max Keys** | `gateway.idempotency_max_keys` | 10,000 (LRU eviction) |
 | **Response** | HTTP 200 | Returns `{"status": "duplicate", "idempotent": true}` for duplicates |
 
-**Sources:** [src/gateway/mod.rs:161-200, 409-413, 685-700]()
+**Sources:** [src/gateway/mod.rs:161-200, 409-413, 685-700](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L161-L200)
 
 ---
 
@@ -309,7 +309,7 @@ The gateway supports **idempotent webhook delivery** via the `X-Idempotency-Key`
 - App secret configured via `ZEROCLAW_WHATSAPP_APP_SECRET` env var or `channels_config.whatsapp.app_secret`
 - Meta webhook verification challenge at `GET /whatsapp` uses constant-time token comparison
 
-**Sources:** [src/gateway/mod.rs:353-360, 375-390, 843-868, 883-904]()
+**Sources:** [src/gateway/mod.rs:353-360, 375-390, 843-868, 883-904](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L353-L360)
 
 ---
 
@@ -326,7 +326,7 @@ The gateway supports **idempotent webhook delivery** via the `X-Idempotency-Key`
 | `/whatsapp` | GET | Query params | Meta webhook verification |
 | `/whatsapp` | POST | `X-Hub-Signature-256` | Receive WhatsApp messages |
 
-**Sources:** [src/gateway/mod.rs:483-489](), [README.md:749-758]()
+**Sources:** [src/gateway/mod.rs:483-489](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L483-L489), [README.md:749-758](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L749-L758)
 
 ---
 
@@ -354,9 +354,9 @@ Host: localhost:3000
 }
 ```
 
-**Implementation:** [src/gateway/mod.rs:511-519]()
+**Implementation:** [src/gateway/mod.rs:511-519](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L511-L519)
 
-**Sources:** [src/gateway/mod.rs:511-519](), [src/health.rs]()
+**Sources:** [src/gateway/mod.rs:511-519](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L511-L519), [src/health.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/health.rs)
 
 ---
 
@@ -380,11 +380,11 @@ zeroclaw_llm_requests_total{provider="openrouter",model="anthropic/claude-sonnet
 # Prometheus backend not enabled. Set [observability] backend = "prometheus" in config.
 ```
 
-**Implementation:** [src/gateway/mod.rs:524-542]()
+**Implementation:** [src/gateway/mod.rs:524-542](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L524-L542)
 
 **Content-Type:** `text/plain; version=0.0.4; charset=utf-8`
 
-**Sources:** [src/gateway/mod.rs:522-542](), [src/observability/prometheus.rs]()
+**Sources:** [src/gateway/mod.rs:522-542](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L522-L542), [src/observability/prometheus.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/observability/prometheus.rs)
 
 ---
 
@@ -432,9 +432,9 @@ X-Pairing-Code: 123456
 - Bearer tokens are persisted to `config.toml` → `gateway.paired_tokens` array
 - Survives gateway restarts
 
-**Implementation:** [src/gateway/mod.rs:545-604]()
+**Implementation:** [src/gateway/mod.rs:545-604](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L545-L604)
 
-**Sources:** [src/gateway/mod.rs:545-612]()
+**Sources:** [src/gateway/mod.rs:545-612](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L545-L612)
 
 ---
 
@@ -492,9 +492,9 @@ Content-Type: application/json
 - Memory key format: `webhook_msg_<UUID>`
 - Category: `Conversation`
 
-**Implementation:** [src/gateway/mod.rs:620-804]()
+**Implementation:** [src/gateway/mod.rs:620-804](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L620-L804)
 
-**Sources:** [src/gateway/mod.rs:614-804]()
+**Sources:** [src/gateway/mod.rs:614-804](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L614-L804)
 
 ---
 
@@ -523,9 +523,9 @@ challenge-string
 Forbidden
 ```
 
-**Implementation:** [src/gateway/mod.rs:817-841]()
+**Implementation:** [src/gateway/mod.rs:817-841](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L817-L841)
 
-**Sources:** [src/gateway/mod.rs:807-841]()
+**Sources:** [src/gateway/mod.rs:807-841](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L807-L841)
 
 ---
 
@@ -592,9 +592,9 @@ Content-Type: application/json
 - Invokes LLM via `provider.simple_chat`
 - Sends reply via `WhatsAppChannel::send`
 
-**Implementation:** [src/gateway/mod.rs:870-968]()
+**Implementation:** [src/gateway/mod.rs:870-968](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L870-L968)
 
-**Sources:** [src/gateway/mod.rs:843-968](), [src/channels/whatsapp.rs]()
+**Sources:** [src/gateway/mod.rs:843-968](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L843-L968), [src/channels/whatsapp.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/whatsapp.rs)
 
 ---
 
@@ -653,7 +653,7 @@ app_secret = "abc123..."            # Optional app secret for signature verifica
 allowed_numbers = ["+1234567890"]   # E.164 format phone numbers allowlist (or ["*"] for all)
 ```
 
-**Sources:** [src/gateway/mod.rs:283-432](), [src/config.rs](), [README.md:525-590]()
+**Sources:** [src/gateway/mod.rs:283-432](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L283-L432), [src/config.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/config.rs), [README.md:525-590](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L525-L590)
 
 ---
 
@@ -729,7 +729,7 @@ sequenceDiagram
     end
 ```
 
-**Sources:** [src/gateway/mod.rs:620-804]()
+**Sources:** [src/gateway/mod.rs:620-804](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L620-L804)
 
 ---
 
@@ -790,7 +790,7 @@ sequenceDiagram
     Handler-->>Meta: 200 OK {"status": "ok"}
 ```
 
-**Sources:** [src/gateway/mod.rs:870-968](), [src/channels/whatsapp.rs]()
+**Sources:** [src/gateway/mod.rs:870-968](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L870-L968), [src/channels/whatsapp.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/channels/whatsapp.rs)
 
 ---
 
@@ -814,7 +814,7 @@ let response = provider.simple_chat(message, &model, temperature).await?;
 - Provider errors are sanitized via `providers::sanitize_api_error()` to prevent API key leakage
 - Sanitized errors are logged and returned as generic error messages to clients
 
-**Sources:** [src/gateway/mod.rs:300-314, 735-803](), [src/providers/mod.rs]()
+**Sources:** [src/gateway/mod.rs:300-314, 735-803](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L300-L314), [src/providers/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs)
 
 ---
 
@@ -834,9 +834,9 @@ let key = whatsapp_memory_key(&msg); // Format: whatsapp_<sender>_<msg_id>
 mem.store(&key, &msg.content, MemoryCategory::Conversation, None).await?;
 ```
 
-**Memory key functions:** [src/gateway/mod.rs:48-54]()
+**Memory key functions:** [src/gateway/mod.rs:48-54](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L48-L54)
 
-**Sources:** [src/gateway/mod.rs:48-54, 704-710, 931-937](), [src/memory/mod.rs]()
+**Sources:** [src/gateway/mod.rs:48-54, 704-710, 931-937](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L48-L54), [src/memory/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/memory/mod.rs)
 
 ---
 
@@ -869,7 +869,7 @@ observer.record_event(&ObserverEvent::AgentEnd { provider, model, duration, toke
 
 **Prometheus export:** `GET /metrics` endpoint encodes all counters/histograms in text exposition format.
 
-**Sources:** [src/gateway/mod.rs:462-479, 721-797](), [src/observability/mod.rs]()
+**Sources:** [src/gateway/mod.rs:462-479, 721-797](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L462-L479), [src/observability/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/observability/mod.rs)
 
 ---
 
@@ -891,7 +891,7 @@ The gateway requires a tunnel for remote access. Supported tunnel providers:
 2. Tunnel returns public URL (e.g., `https://abc123.cloudflare.com`)
 3. Gateway logs public URL for webhook configuration
 
-**Sources:** [src/gateway/mod.rs:416-431](), [src/tunnel/mod.rs]()
+**Sources:** [src/gateway/mod.rs:416-431](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L416-L431), [src/tunnel/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/tunnel/mod.rs)
 
 ---
 
@@ -907,7 +907,7 @@ The gateway requires a tunnel for remote access. Supported tunnel providers:
 | **Tunnel** | Use Cloudflare or Tailscale | `tunnel.provider = "cloudflare"` |
 | **Forwarded headers** | Only behind trusted proxy | `gateway.trust_forwarded_headers = false` |
 
-**Sources:** [README.md:380-433](), [src/gateway/mod.rs:284-292]()
+**Sources:** [README.md:380-433](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L380-L433), [src/gateway/mod.rs:284-292](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L284-L292)
 
 ---
 
@@ -923,7 +923,7 @@ The gateway requires a tunnel for remote access. Supported tunnel providers:
 | **Body too large** | Request exceeds 64KB | Split message into smaller chunks |
 | **Request timeout** | Processing exceeds 30s | Check LLM provider latency |
 
-**Sources:** [src/gateway/mod.rs:37-40, 284-292]()
+**Sources:** [src/gateway/mod.rs:37-40, 284-292](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L37-L40)
 
 ---
 
@@ -937,9 +937,9 @@ Original: "OpenAI API error: 401 Unauthorized (invalid API key: sk-abc123...)"
 Sanitized: "OpenAI API error: 401 Unauthorized"
 ```
 
-**Implementation:** [src/providers/mod.rs:sanitize_api_error]()
+**Implementation:** [src/providers/mod.rs:sanitize_api_error](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs)
 
-**Sources:** [src/gateway/mod.rs:769, 799](), [src/providers/mod.rs]()
+**Sources:** [src/gateway/mod.rs:769, 799](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L769), [src/providers/mod.rs](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/providers/mod.rs)
 
 ---
 
@@ -950,21 +950,21 @@ Sanitized: "OpenAI API error: 401 Unauthorized"
 The gateway module includes comprehensive tests for security enforcement:
 
 **Test coverage:**
-- Body size limit enforcement ([src/gateway/mod.rs:984-986]())
-- Request timeout enforcement ([src/gateway/mod.rs:989-991]())
-- Webhook body schema validation ([src/gateway/mod.rs:994-1003]())
-- Rate limiter behavior ([src/gateway/mod.rs:1090-1095]())
-- Rate limiter sweep mechanism ([src/gateway/mod.rs:1098-1129]())
-- Zero-limit bypass ([src/gateway/mod.rs:1132-1137]())
-- Idempotency store deduplication ([src/gateway/mod.rs:1140-1145]())
-- Cardinality bounds and LRU eviction ([src/gateway/mod.rs:1148-1165]())
+- Body size limit enforcement ([src/gateway/mod.rs:984-986](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L984-L986))
+- Request timeout enforcement ([src/gateway/mod.rs:989-991](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L989-L991))
+- Webhook body schema validation ([src/gateway/mod.rs:994-1003](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L994-L1003))
+- Rate limiter behavior ([src/gateway/mod.rs:1090-1095](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L1090-L1095))
+- Rate limiter sweep mechanism ([src/gateway/mod.rs:1098-1129](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L1098-L1129))
+- Zero-limit bypass ([src/gateway/mod.rs:1132-1137](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L1132-L1137))
+- Idempotency store deduplication ([src/gateway/mod.rs:1140-1145](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L1140-L1145))
+- Cardinality bounds and LRU eviction ([src/gateway/mod.rs:1148-1165](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L1148-L1165))
 
 **Run tests:**
 ```bash
 cargo test gateway::tests --lib
 ```
 
-**Sources:** [src/gateway/mod.rs:970-1248]()
+**Sources:** [src/gateway/mod.rs:970-1248](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L970-L1248)
 
 ---
 
@@ -983,6 +983,6 @@ The Gateway is ZeroClaw's HTTP interface, providing:
 - For security model deep dive, see [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model)
 - For provider integration, see [Providers](https://github.com/zeroclaw-labs/zeroclaw/wiki/05-Providers)
 
-**Sources:** [src/gateway/mod.rs:1-1248](), [README.md:218-590]()
+**Sources:** [src/gateway/mod.rs:1-1248](https://github.com/zeroclaw-labs/zeroclaw/blob/master/src/gateway/mod.rs#L1-L1248), [README.md:218-590](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L218-L590)
 
 ---

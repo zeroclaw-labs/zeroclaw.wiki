@@ -36,7 +36,7 @@ ZeroClaw supports three deployment approaches, each optimized for different use 
 | **Native Binary** | Edge devices, embedded systems, CI/CD | 3.4-8.8 MB | < 5 MB | < 10ms |
 | **Bootstrap Script** | Automated provisioning, fresh systems | N/A (builds native) | < 5 MB | < 10ms |
 
-**Sources:** [README.md:63-98](), [Cargo.toml:161-181]()
+**Sources:** [README.md:63-98](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L63-L98), [Cargo.toml:161-181](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L161-L181)
 
 ### Docker Deployment
 
@@ -48,7 +48,7 @@ The Docker image uses a multi-stage build process with three distinct stages:
 
 The release stage runs as non-root user `65534:65534` with a hardened configuration suitable for production deployments.
 
-**Sources:** [Dockerfile:1-113]()
+**Sources:** [Dockerfile:1-113](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Dockerfile#L1-L113)
 
 ### Native Binary Deployment
 
@@ -60,7 +60,7 @@ Native binaries are built using Cargo with size-optimized profiles:
 
 All release profiles use `strip = true` to remove debug symbols and `panic = "abort"` to reduce binary size.
 
-**Sources:** [Cargo.toml:161-181](), [README.md:195-198]()
+**Sources:** [Cargo.toml:161-181](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L161-L181), [README.md:195-198](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L195-L198)
 
 ### Bootstrap Script
 
@@ -79,7 +79,7 @@ The bootstrap script (`bootstrap.sh`) automates the complete setup process:
 
 The script handles dependency installation, Rust toolchain setup, compilation, and optional onboarding configuration.
 
-**Sources:** [README.md:172-192]()
+**Sources:** [README.md:172-192](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L172-L192)
 
 ## Build Process and Optimization
 
@@ -123,7 +123,7 @@ flowchart TD
     ProdImage --> Deploy
 ```
 
-**Sources:** [Dockerfile:4-113](), [Cargo.toml:161-181](), [README.md:172-198]()
+**Sources:** [Dockerfile:4-113](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Dockerfile#L4-L113), [Cargo.toml:161-181](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L161-L181), [README.md:172-198](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L172-L198)
 
 ### Build Profile Configuration
 
@@ -148,7 +148,7 @@ codegen-units = 8       # Parallel codegen for faster builds
 
 The default `release` profile is designed for Raspberry Pi 3 compatibility (1GB RAM) and can build successfully on constrained devices without OOM failures.
 
-**Sources:** [Cargo.toml:161-172](), [README.md:164]()
+**Sources:** [Cargo.toml:161-172](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L161-L172), [README.md:164](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L164)
 
 ### Docker Multi-Stage Build
 
@@ -192,13 +192,13 @@ flowchart LR
     S3D --> ReleaseImage["zeroclaw:latest<br/>ENTRYPOINT zeroclaw<br/>CMD gateway"]
 ```
 
-**Sources:** [Dockerfile:4-113]()
+**Sources:** [Dockerfile:4-113](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Dockerfile#L4-L113)
 
 The multi-stage build uses BuildKit cache mounts to optimize dependency compilation. The dummy target trick (lines 18-27) enables Docker to cache the dependency layer separately from application code, reducing rebuild times from minutes to seconds when only source code changes.
 
 **Key optimization:** The builder stage creates placeholder files (`src/main.rs`, `benches/agent_benchmarks.rs`, `crates/robot-kit/src/lib.rs`) matching the `Cargo.toml` targets, runs `cargo build --release --locked` to compile dependencies, then deletes the placeholders and copies real source code for the final build. This ensures dependency compilation is cached independently.
 
-**Sources:** [Dockerfile:18-27]()
+**Sources:** [Dockerfile:18-27](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Dockerfile#L18-L27)
 
 ## Configuration Management
 
@@ -225,7 +225,7 @@ graph TD
     Runtime --> Daemon["Daemon Runtime<br/>(zeroclaw daemon)"]
 ```
 
-**Sources:** [README.md:258-262](), [README.md:493-599]()
+**Sources:** [README.md:258-262](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L258-L262), [README.md:493-599](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L493-L599)
 
 ### Docker Configuration
 
@@ -250,11 +250,11 @@ services:
       - "${HOST_PORT:-3000}:3000"
 ```
 
-**Sources:** [docker-compose.yml:10-50]()
+**Sources:** [docker-compose.yml:10-50](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docker-compose.yml#L10-L50)
 
 The volume mount at `/zeroclaw-data` persists both workspace files and runtime configuration modifications. The `ZEROCLAW_ALLOW_PUBLIC_BIND=true` environment variable is required in Docker because containers need to bind to `[::]` (all interfaces) for cross-container networking, while the security model normally restricts public binding.
 
-**Sources:** [Dockerfile:99-112]()
+**Sources:** [Dockerfile:99-112](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Dockerfile#L99-L112)
 
 ### Environment Variable Precedence
 
@@ -273,7 +273,7 @@ Common environment variable prefixes:
 - `ZEROCLAW_GATEWAY_PORT` - Gateway port override
 - `ZEROCLAW_ALLOW_PUBLIC_BIND` - Allow binding to `0.0.0.0`/`::`
 
-**Sources:** [README.md:493-599](), [docker-compose.yml:18-32]()
+**Sources:** [README.md:493-599](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L493-L599), [docker-compose.yml:18-32](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docker-compose.yml#L18-L32)
 
 ## Gateway and Networking
 
@@ -305,7 +305,7 @@ flowchart TD
     Serve --> WhatsAppWebhook["POST /whatsapp<br/>(Meta signature)"]
 ```
 
-**Sources:** [README.md:385-391](), [README.md:526-530]()
+**Sources:** [README.md:385-391](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L385-L391), [README.md:526-530](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L526-L530)
 
 ### Docker Networking Configuration
 
@@ -325,7 +325,7 @@ ENV ZEROCLAW_GATEWAY_PORT=3000
 
 Both stages set `host = "[::]"` and `allow_public_bind = true` in their respective config templates to enable container-to-host port mapping. The security model in containerized deployments relies on Docker's network isolation rather than localhost-only binding.
 
-**Sources:** [Dockerfile:52-56](), [Dockerfile:99-105]()
+**Sources:** [Dockerfile:52-56](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Dockerfile#L52-L56), [Dockerfile:99-105](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Dockerfile#L99-L105)
 
 ### Tunnel Integration
 
@@ -341,7 +341,7 @@ For production deployments exposing the gateway to the internet, ZeroClaw requir
 
 The gateway refuses to bind to public interfaces without either an active tunnel or explicit `allow_public_bind = true` override.
 
-**Sources:** [README.md:385-391](), [README.md:553-554]()
+**Sources:** [README.md:385-391](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L385-L391), [README.md:553-554](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L553-L554)
 
 ## Docker Image Publishing
 
@@ -388,7 +388,7 @@ flowchart TD
     VerifyAnon --> Complete
 ```
 
-**Sources:** [.github/workflows/pub-docker-img.yml:1-193]()
+**Sources:** [.github/workflows/pub-docker-img.yml:1-193](https://github.com/zeroclaw-labs/zeroclaw/blob/master/.github/workflows/pub-docker-img.yml#L1-L193)
 
 ### Platform Strategy
 
@@ -400,7 +400,7 @@ The Docker publishing workflow uses different platform strategies based on the t
 
 This optimization reduces CI time for frequent main branch updates while ensuring production releases support ARM platforms like Raspberry Pi and Apple Silicon.
 
-**Sources:** [.github/workflows/pub-docker-img.yml:131]()
+**Sources:** [.github/workflows/pub-docker-img.yml:131](https://github.com/zeroclaw-labs/zeroclaw/blob/master/.github/workflows/pub-docker-img.yml#L131)
 
 ### Image Tags and Registry
 
@@ -414,7 +414,7 @@ Published images use the following tag scheme:
 
 The SHA-based tags provide immutable references for reproducible deployments, while semantic version tags enable pinning to specific releases.
 
-**Sources:** [.github/workflows/pub-docker-img.yml:104-123]()
+**Sources:** [.github/workflows/pub-docker-img.yml:104-123](https://github.com/zeroclaw-labs/zeroclaw/blob/master/.github/workflows/pub-docker-img.yml#L104-L123)
 
 ## Production Deployment Considerations
 
@@ -440,7 +440,7 @@ These limits are appropriate for:
 
 For production scale (multiple channels, high message volume), adjust limits based on workload:
 
-**Sources:** [docker-compose.yml:42-50]()
+**Sources:** [docker-compose.yml:42-50](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docker-compose.yml#L42-L50)
 
 | Deployment Type | CPU Reservation | Memory Reservation | CPU Limit | Memory Limit |
 |----------------|-----------------|-------------------|-----------|--------------|
@@ -475,7 +475,7 @@ healthcheck:
 
 The `GET /health` endpoint is always public and returns `200 OK` without authentication.
 
-**Sources:** [docker-compose.yml:52-59]()
+**Sources:** [docker-compose.yml:52-59](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docker-compose.yml#L52-L59)
 
 ### Security Hardening
 
@@ -488,7 +488,7 @@ Production deployments should implement these security measures:
 5. **Network isolation** - Use Docker networks to isolate the gateway from other services
 6. **Tunnel-only access** - Configure a tunnel (Tailscale, Cloudflare) instead of exposing ports directly
 
-**Sources:** [Dockerfile:87-112](), [README.md:385-391]()
+**Sources:** [Dockerfile:87-112](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Dockerfile#L87-L112), [README.md:385-391](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L385-L391)
 
 ### Observability
 
@@ -500,7 +500,7 @@ For production monitoring, consider:
 
 The `Observer` trait provides pluggable observability backends (Noop, Log, Multi) for custom monitoring integrations.
 
-**Sources:** [Cargo.toml:44-125](), [README.md:314]()
+**Sources:** [Cargo.toml:44-125](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L44-L125), [README.md:314](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L314)
 
 ## Feature Flags and Optional Components
 
@@ -525,7 +525,7 @@ cargo build --release --features rag-pdf
 
 The default feature set (`hardware`) includes USB and serial support but excludes platform-specific peripherals to maintain cross-compilation compatibility.
 
-**Sources:** [Cargo.toml:144-160](), [README.md:126-163]()
+**Sources:** [Cargo.toml:144-160](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L144-L160), [README.md:126-163](https://github.com/zeroclaw-labs/zeroclaw/blob/master/README.md#L126-L163)
 
 ### Sandbox Features
 
@@ -539,7 +539,7 @@ cargo build --release --features sandbox-bubblewrap
 
 Sandbox features are optional and platform-specific. The `runtime.kind = "docker"` configuration provides containerized sandboxing without requiring build-time features.
 
-**Sources:** [Cargo.toml:151-156]()
+**Sources:** [Cargo.toml:151-156](https://github.com/zeroclaw-labs/zeroclaw/blob/master/Cargo.toml#L151-L156)
 
 ## Next Steps
 

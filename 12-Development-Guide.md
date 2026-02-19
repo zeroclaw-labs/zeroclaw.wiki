@@ -44,7 +44,7 @@ stateDiagram-v2
     DeepReview --> IntakeBlocked: "Missing evidence"
 ```
 
-**Sources:** [docs/pr-workflow.md:108-138]()
+**Sources:** [docs/pr-workflow.md:108-138](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L108-L138)
 
 ### Key Workflow Characteristics
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 - `principal`: ≥20 merged PRs
 - `distinguished`: ≥50 merged PRs
 
-**Sources:** [docs/pr-workflow.md:113-119](), [docs/pr-workflow.md:47-48]()
+**Sources:** [docs/pr-workflow.md:113-119](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L113-L119), [docs/pr-workflow.md:47-48](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L47-L48)
 
 ---
 
@@ -107,7 +107,7 @@ graph TB
     Schedule --> CodeQL["sec-codeql.yml<br/>Static analysis"]
 ```
 
-**Sources:** [docs/ci-map.md:11-38](), [docs/ci-map.md:66-79]()
+**Sources:** [docs/ci-map.md:11-38](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L11-L38), [docs/ci-map.md:66-79](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L66-L79)
 
 ### Merge-Blocking vs Optional Checks
 
@@ -119,7 +119,7 @@ graph TB
 | **Workflow Sanity** | `.github/workflows/workflow-sanity.yml` | Workflow lint (actionlint, tab check) | PR/push when `.github/workflows/**` changes |
 | **PR Intake Checks** | `.github/workflows/pr-intake-checks.yml` | Template completeness, tabs, trailing whitespace, conflict markers | `pull_request_target` lifecycle |
 
-**Sources:** [docs/ci-map.md:11-22]()
+**Sources:** [docs/ci-map.md:11-22](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L11-L22)
 
 #### Optional but Important
 
@@ -130,7 +130,7 @@ graph TB
 | **CodeQL Analysis** | `.github/workflows/sec-codeql.yml` | Static security analysis | Weekly schedule + manual |
 | **Release** | `.github/workflows/pub-release.yml` | Build release artifacts + GitHub releases | Tag push `v*` |
 
-**Sources:** [docs/ci-map.md:26-33]()
+**Sources:** [docs/ci-map.md:26-33](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L26-L33)
 
 ### CI Quality Gates
 
@@ -170,7 +170,7 @@ flowchart LR
 - **Incremental Link Check:** `./scripts/ci/collect_changed_links.py` extracts links added on changed lines, then `lychee` validates only those links to avoid blocking on pre-existing broken links.
 - **Workflow Owner Approval:** PRs changing `.github/workflows/**` require approval from `WORKFLOW_OWNER_LOGINS` (repository variable fallback: `theonlyhennygod,willsarg`).
 
-**Sources:** [docs/ci-map.md:13-16](), [docs/ci-map.md:93-100]()
+**Sources:** [docs/ci-map.md:13-16](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L13-L16), [docs/ci-map.md:93-100](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L93-L100)
 
 ---
 
@@ -228,7 +228,7 @@ The `./dev/ci.sh` script provides unified access to CI validation commands:
 
 The `.githooks/pre-push` hook calls `./scripts/ci/rust_quality_gate.sh` and `./scripts/ci/rust_strict_delta_gate.sh` to run incremental quality checks before pushing to remote, catching issues before CI execution.
 
-**Sources:** [docs/ci-map.md:93-100]()
+**Sources:** [docs/ci-map.md:93-100](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L93-L100)
 
 ### Test Execution Isolation
 
@@ -274,7 +274,7 @@ graph TB
     Docs --> CIMap["CI Map<br/>docs/ci-map.md<br/>@willsarg (last-match)"]
 ```
 
-**Sources:** [.github/CODEOWNERS:1-28]()
+**Sources:** [.github/CODEOWNERS:1-28](https://github.com/zeroclaw-labs/zeroclaw/blob/master/.github/CODEOWNERS#L1-L28)
 
 ### Review Requirements by Path
 
@@ -292,7 +292,7 @@ graph TB
 
 PRs modifying `.github/workflows/**` must pass an additional check in the **CI Required Gate** that verifies at least one approving review from a login in the `WORKFLOW_OWNER_LOGINS` repository variable (defaults to `theonlyhennygod,willsarg`). This prevents unauthorized modification of merge-blocking checks and prevents accidental CI pipeline breakage.
 
-**Sources:** [docs/ci-map.md:15](), [.github/CODEOWNERS:1-28]()
+**Sources:** [docs/ci-map.md:15](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L15), [.github/CODEOWNERS:1-28](https://github.com/zeroclaw-labs/zeroclaw/blob/master/.github/CODEOWNERS#L1-L28)
 
 ---
 
@@ -322,7 +322,7 @@ The `.githooks/pre-push` hook executes:
 1. `./scripts/ci/rust_quality_gate.sh` (fmt, clippy baseline)
 2. `./scripts/ci/rust_strict_delta_gate.sh` (strict lint on changed lines)
 
-**Sources:** [docs/ci-map.md:95-96]()
+**Sources:** [docs/ci-map.md:95-96](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L95-L96)
 
 ### Incremental Quality Gate Workflow
 
@@ -358,7 +358,7 @@ sequenceDiagram
 
 **Key Benefit:** Developers can incrementally improve code quality on lines they touch without requiring full codebase remediation. The baseline strict lint audit (`./dev/ci.sh lint-strict`) runs separately to track overall technical debt.
 
-**Sources:** [docs/ci-map.md:96-98]()
+**Sources:** [docs/ci-map.md:96-98](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/ci-map.md#L96-L98)
 
 ---
 
@@ -383,7 +383,7 @@ ZeroClaw enforces **size tiers** to keep PRs reviewable and merge velocity predi
 
 Target `size: XS/S/M` by default. If a large feature is unavoidable, split into **stacked PRs** with explicit `Depends on #...` linkage so review order is deterministic.
 
-**Sources:** [docs/pr-workflow.md:162-182]()
+**Sources:** [docs/pr-workflow.md:162-182](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L162-L182)
 
 ---
 
@@ -403,7 +403,7 @@ ZeroClaw uses **automated risk classification** to route PRs to appropriate revi
 
 Maintainers can apply `risk: manual` to preserve a human risk judgment when automation lacks context or when nuanced security considerations require explicit override.
 
-**Sources:** [docs/pr-workflow.md:51-56](), [docs/pr-workflow.md:330-333]()
+**Sources:** [docs/pr-workflow.md:51-56](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L51-L56), [docs/pr-workflow.md:330-333](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L330-L333)
 
 ---
 
@@ -417,7 +417,7 @@ When a merged PR causes regressions:
 
 **Philosophy:** Prefer **fast restore of service quality** over delayed perfect fixes. The revert-first approach minimizes blast radius and allows thorough investigation without production pressure.
 
-**Sources:** [docs/pr-workflow.md:270-278]()
+**Sources:** [docs/pr-workflow.md:270-278](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L270-L278)
 
 ---
 
@@ -434,7 +434,7 @@ Before merging, maintainers verify:
 - [ ] Rollback plan is explicit and concrete
 - [ ] Commit title follows Conventional Commits format
 
-**Sources:** [docs/pr-workflow.md:281-291]()
+**Sources:** [docs/pr-workflow.md:281-291](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L281-L291)
 
 ---
 
@@ -463,7 +463,7 @@ Reviewers focus on:
 - **Error handling** and fallback behavior
 - **Performance** and memory regressions
 
-**Sources:** [docs/pr-workflow.md:185-208]()
+**Sources:** [docs/pr-workflow.md:185-208](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L185-L208)
 
 ---
 
@@ -482,6 +482,6 @@ For system architecture and design patterns:
 - **Security Model:** [Security Model](https://github.com/zeroclaw-labs/zeroclaw/wiki/03.2-Security-Model) for five-layer security architecture
 - **Configuration:** [Configuration](https://github.com/zeroclaw-labs/zeroclaw/wiki/04-Configuration) for config.toml structure and workspace management
 
-**Sources:** [docs/pr-workflow.md:350-356]()
+**Sources:** [docs/pr-workflow.md:350-356](https://github.com/zeroclaw-labs/zeroclaw/blob/master/docs/pr-workflow.md#L350-L356)
 
 ---
