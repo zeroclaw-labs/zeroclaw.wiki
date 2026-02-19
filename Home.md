@@ -1,4 +1,4 @@
-Welcome to the zeroclaw wiki!
+Welcome to the zeroclaw wiki! 🦀
 
 **Table Of Contents**
 
