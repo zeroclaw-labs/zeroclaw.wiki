@@ -1,6 +1,6 @@
 Welcome to the zeroclaw wiki! 🦀
 
-Please note that ZeroClaw is improving and growing quickly, and we don’t yet have automation to keep this wiki up to date, so some parts may be slightly outdated.
+Please note that ZeroClaw is improving and growing quickly, and we don’t yet have automation to keep this wiki up to date, so some parts may be slightly outdated. Please refer to the source code as the source of truth.
 
 Last updated: Feb 18, 2026
 
