@@ -1,5 +1,9 @@
 Welcome to the zeroclaw wiki! 🦀
 
+Please note that ZeroClaw is improving and growing quickly, and we don’t yet have automation to keep this wiki up to date, so some parts may be slightly outdated.
+
+Last updated: Feb 18, 2026
+
 **Table Of Contents**
 
 1. [**Overview**](https://github.com/zeroclaw-labs/zeroclaw/wiki/01-Overview)
