@@ -1,6 +1,6 @@
 # Maturity Framework
 
-The Maturity Framework is a set of five RFCs that define how ZeroClaw grows from v0.7.0 toward v1.0.0 — not just what the code looks like, but how the team works, what the pipeline guarantees, and how documentation stays useful as the project scales.
+The Maturity Framework is a set of five RFCs that define how ZeroClaw is built and maintained — not just what the code looks like, but how the team works, what the pipeline guarantees, and how documentation stays useful as the project scales.
 
 The five RFCs are designed to be read as a whole. Each one stands on its own, but they reference each other because the decisions they describe are connected: governance without CI is wishful thinking, CI without documentation is a black box, documentation without architecture drifts into fiction, and none of it survives without a contribution culture that can sustain it.
 
@@ -26,8 +26,3 @@ If you are looking for a specific decision, jump straight to the relevant page. 
 
 If you want to participate in shaping these decisions, the canonical discussion thread for each RFC is on the linked GitHub issue. The wiki pages are mirrors for long-form reference; comments and proposals belong on the issues.
 
----
-
-## Status
-
-These RFCs define the v0.7.0 → v1.0.0 target. Individual sections are implemented incrementally as the project advances; check the revision history on each page and the state of the linked issue for the most current status.
